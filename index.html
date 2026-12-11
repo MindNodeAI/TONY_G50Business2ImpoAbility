@@ -607,13 +607,19 @@
                     五大管理學與學習科學理論支撐
                 </h2>
                 <p class="text-mutedText mt-2 max-w-3xl text-sm sm:text-base">
-                    雙軌模型並非單純的管理口號，而是建立在五組經典組織行為、決策心理學與認知科學理論之上。點擊卡片檢視 AI 時代的實務轉譯。
+                    雙軌模型並非單純的管理口號，而是建立在五組經典組織行為、決策心理學與認知科學理論之上。<strong class="text-forest">點擊下方任一理論卡片的「深入解析理論與 AI 轉譯」，可檢視完整的學理脈絡、AI 時代陷阱與課程設計啟示。</strong>
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- 理論深度解析互動閱讀器（上方主視窗） -->
+            <div id="theory-deep-dive-panel" class="mb-10 bg-forest text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-forestLight transition-all">
+                <!-- 由 JS 動態注入當前選中的理論深度解析 -->
+            </div>
+
+            <!-- 五大理論 + Gary Klein 快速切換卡片網格 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="theory-cards-grid">
                 <!-- 理論 1 -->
-                <div class="bg-white rounded-3xl p-6 border border-sageBorder shadow-sm flex flex-col justify-between hover:border-emeraldAccent transition">
+                <div onclick="selectTheory('drucker')" id="theory-card-drucker" class="theory-card cursor-pointer bg-white rounded-3xl p-6 border-2 border-emeraldAccent shadow-md flex flex-col justify-between transition">
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <span class="px-3 py-1 rounded-full bg-forest text-limeHighlight text-xs font-bold">01 管理經典</span>
@@ -622,20 +628,26 @@
                         <h3 class="text-lg font-bold text-forest mb-2">Drucker 效率與效能論</h3>
                         <p class="text-xs text-mutedText mb-4">Efficiency 關注投入產出比；Effectiveness 關注是否投入於能產生重要結果的事情（Doing the right things well）。</p>
                     </div>
-                    <div class="pt-4 border-t border-sageBorder grid grid-cols-2 gap-2 text-xs">
-                        <div class="p-2.5 rounded-xl bg-canvas">
-                            <div class="font-bold text-mutedText">把事情做對</div>
-                            <div class="font-bold text-forest mt-0.5">流程 / 投入產出</div>
+                    <div class="space-y-3">
+                        <div class="pt-4 border-t border-sageBorder grid grid-cols-2 gap-2 text-xs">
+                            <div class="p-2.5 rounded-xl bg-canvas">
+                                <div class="font-bold text-mutedText">把事情做對</div>
+                                <div class="font-bold text-forest mt-0.5">流程 / 投入產出</div>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-limeHighlight/30">
+                                <div class="font-bold text-emeraldAccent">先做對的事情</div>
+                                <div class="font-bold text-forest mt-0.5">成果 / 策略方向</div>
+                            </div>
                         </div>
-                        <div class="p-2.5 rounded-xl bg-limeHighlight/30">
-                            <div class="font-bold text-emeraldAccent">先做對的事情</div>
-                            <div class="font-bold text-forest mt-0.5">成果 / 策略方向</div>
+                        <div class="text-xs font-extrabold text-emeraldAccent flex items-center justify-between pt-1">
+                            <span>點擊檢視深度學理與實務案例</span>
+                            <span>閱讀中 ✓</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- 理論 2 -->
-                <div class="bg-white rounded-3xl p-6 border border-sageBorder shadow-sm flex flex-col justify-between hover:border-emeraldAccent transition">
+                <div onclick="selectTheory('simon')" id="theory-card-simon" class="theory-card cursor-pointer bg-white rounded-3xl p-6 border border-sageBorder shadow-sm flex flex-col justify-between hover:border-emeraldAccent transition">
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <span class="px-3 py-1 rounded-full bg-forest text-limeHighlight text-xs font-bold">02 決策理論</span>
@@ -644,20 +656,26 @@
                         <h3 class="text-lg font-bold text-forest mb-2">Simon 有限理性 (Bounded Rationality)</h3>
                         <p class="text-xs text-mutedText mb-4">決策者無法掌握所有替代方案與後果，真正的決策包含「搜尋」與在有限資訊下形成滿意解，而非僅計算既定問題。</p>
                     </div>
-                    <div class="pt-4 border-t border-sageBorder grid grid-cols-2 gap-2 text-xs">
-                        <div class="p-2.5 rounded-xl bg-canvas">
-                            <div class="font-bold text-mutedText">把事情做對</div>
-                            <div class="font-bold text-forest mt-0.5">執行既選方案</div>
+                    <div class="space-y-3">
+                        <div class="pt-4 border-t border-sageBorder grid grid-cols-2 gap-2 text-xs">
+                            <div class="p-2.5 rounded-xl bg-canvas">
+                                <div class="font-bold text-mutedText">把事情做對</div>
+                                <div class="font-bold text-forest mt-0.5">執行既選方案</div>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-limeHighlight/30">
+                                <div class="font-bold text-emeraldAccent">先做對的事情</div>
+                                <div class="font-bold text-forest mt-0.5">找方案、選方案</div>
+                            </div>
                         </div>
-                        <div class="p-2.5 rounded-xl bg-limeHighlight/30">
-                            <div class="font-bold text-emeraldAccent">先做對的事情</div>
-                            <div class="font-bold text-forest mt-0.5">找方案、選方案</div>
+                        <div class="text-xs font-bold text-mutedText group-hover:text-emeraldAccent flex items-center justify-between pt-1">
+                            <span>點擊檢視深度學理與實務案例</span>
+                            <span>展開詳解 →</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- 理論 3 -->
-                <div class="bg-white rounded-3xl p-6 border border-sageBorder shadow-sm flex flex-col justify-between hover:border-emeraldAccent transition">
+                <div onclick="selectTheory('expertise')" id="theory-card-expertise" class="theory-card cursor-pointer bg-white rounded-3xl p-6 border border-sageBorder shadow-sm flex flex-col justify-between hover:border-emeraldAccent transition">
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <span class="px-3 py-1 rounded-full bg-forest text-limeHighlight text-xs font-bold">03 專長發展</span>
@@ -666,20 +684,26 @@
                         <h3 class="text-lg font-bold text-forest mb-2">Routine vs. Adaptive Expertise</h3>
                         <p class="text-xs text-mutedText mb-4">常規專長能在熟悉情境穩定產出；適應性專長則在陌生與例外情境中，理解「為什麼」與「何時」該打破既有程序。</p>
                     </div>
-                    <div class="pt-4 border-t border-sageBorder grid grid-cols-2 gap-2 text-xs">
-                        <div class="p-2.5 rounded-xl bg-canvas">
-                            <div class="font-bold text-mutedText">把事情做對</div>
-                            <div class="font-bold text-forest mt-0.5">Routine Expertise</div>
+                    <div class="space-y-3">
+                        <div class="pt-4 border-t border-sageBorder grid grid-cols-2 gap-2 text-xs">
+                            <div class="p-2.5 rounded-xl bg-canvas">
+                                <div class="font-bold text-mutedText">把事情做對</div>
+                                <div class="font-bold text-forest mt-0.5">Routine Expertise</div>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-limeHighlight/30">
+                                <div class="font-bold text-emeraldAccent">先做對的事情</div>
+                                <div class="font-bold text-forest mt-0.5">Adaptive Expertise</div>
+                            </div>
                         </div>
-                        <div class="p-2.5 rounded-xl bg-limeHighlight/30">
-                            <div class="font-bold text-emeraldAccent">先做對的事情</div>
-                            <div class="font-bold text-forest mt-0.5">Adaptive Expertise</div>
+                        <div class="text-xs font-bold text-mutedText flex items-center justify-between pt-1">
+                            <span>點擊檢視深度學理與實務案例</span>
+                            <span>展開詳解 →</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- 理論 4 -->
-                <div class="bg-white rounded-3xl p-6 border border-sageBorder shadow-sm flex flex-col justify-between hover:border-emeraldAccent transition">
+                <div onclick="selectTheory('march')" id="theory-card-march" class="theory-card cursor-pointer bg-white rounded-3xl p-6 border border-sageBorder shadow-sm flex flex-col justify-between hover:border-emeraldAccent transition">
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <span class="px-3 py-1 rounded-full bg-forest text-limeHighlight text-xs font-bold">04 組織學習</span>
@@ -688,20 +712,26 @@
                         <h3 class="text-lg font-bold text-forest mb-2">March 雙元組織學習</h3>
                         <p class="text-xs text-mutedText mb-4">只有 Exploitation（利用）會因環境變化失去適應力；只有 Exploration（探索）則無法將知識轉化為穩定效益，兩者必須切換。</p>
                     </div>
-                    <div class="pt-4 border-t border-sageBorder grid grid-cols-2 gap-2 text-xs">
-                        <div class="p-2.5 rounded-xl bg-canvas">
-                            <div class="font-bold text-mutedText">把事情做對</div>
-                            <div class="font-bold text-forest mt-0.5">Exploitation 利用</div>
+                    <div class="space-y-3">
+                        <div class="pt-4 border-t border-sageBorder grid grid-cols-2 gap-2 text-xs">
+                            <div class="p-2.5 rounded-xl bg-canvas">
+                                <div class="font-bold text-mutedText">把事情做對</div>
+                                <div class="font-bold text-forest mt-0.5">Exploitation 利用</div>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-limeHighlight/30">
+                                <div class="font-bold text-emeraldAccent">先做對的事情</div>
+                                <div class="font-bold text-forest mt-0.5">Exploration 探索</div>
+                            </div>
                         </div>
-                        <div class="p-2.5 rounded-xl bg-limeHighlight/30">
-                            <div class="font-bold text-emeraldAccent">先做對的事情</div>
-                            <div class="font-bold text-forest mt-0.5">Exploration 探索</div>
+                        <div class="text-xs font-bold text-mutedText flex items-center justify-between pt-1">
+                            <span>點擊檢視深度學理與實務案例</span>
+                            <span>展開詳解 →</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- 理論 5 -->
-                <div class="bg-white rounded-3xl p-6 border border-sageBorder shadow-sm flex flex-col justify-between hover:border-emeraldAccent transition">
+                <div onclick="selectTheory('metacognition')" id="theory-card-metacognition" class="theory-card cursor-pointer bg-white rounded-3xl p-6 border border-sageBorder shadow-sm flex flex-col justify-between hover:border-emeraldAccent transition">
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <span class="px-3 py-1 rounded-full bg-forest text-limeHighlight text-xs font-bold">05 學習科學</span>
@@ -710,55 +740,67 @@
                         <h3 class="text-lg font-bold text-forest mb-2">Metacognition 與跨情境遷移</h3>
                         <p class="text-xs text-mutedText mb-4">National Academies 指出，只背誦程序無法產生遷移能力；透過對比案例與後設認知（監控自我決策），才能在新情境應用。</p>
                     </div>
-                    <div class="pt-4 border-t border-sageBorder grid grid-cols-2 gap-2 text-xs">
-                        <div class="p-2.5 rounded-xl bg-canvas">
-                            <div class="font-bold text-mutedText">把事情做對</div>
-                            <div class="font-bold text-forest mt-0.5">程序熟練度</div>
+                    <div class="space-y-3">
+                        <div class="pt-4 border-t border-sageBorder grid grid-cols-2 gap-2 text-xs">
+                            <div class="p-2.5 rounded-xl bg-canvas">
+                                <div class="font-bold text-mutedText">把事情做對</div>
+                                <div class="font-bold text-forest mt-0.5">程序熟練度</div>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-limeHighlight/30">
+                                <div class="font-bold text-emeraldAccent">先做對的事情</div>
+                                <div class="font-bold text-forest mt-0.5">條件判斷與遷移</div>
+                            </div>
                         </div>
-                        <div class="p-2.5 rounded-xl bg-limeHighlight/30">
-                            <div class="font-bold text-emeraldAccent">先做對的事情</div>
-                            <div class="font-bold text-forest mt-0.5">條件判斷與遷移</div>
+                        <div class="text-xs font-bold text-mutedText flex items-center justify-between pt-1">
+                            <span>點擊檢視深度學理與實務案例</span>
+                            <span>展開詳解 →</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- 補充：Klein 自然情境決策 -->
-                <div class="bg-forest text-white rounded-3xl p-6 shadow-md flex flex-col justify-between">
+                <div onclick="selectTheory('klein')" id="theory-card-klein" class="theory-card cursor-pointer bg-white rounded-3xl p-6 border border-sageBorder shadow-sm flex flex-col justify-between hover:border-emeraldAccent transition">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="px-3 py-1 rounded-full bg-limeHighlight text-forest text-xs font-extrabold">補充實證：Gary Klein</span>
-                            <i data-lucide="zap" class="w-5 h-5 text-limeHighlight"></i>
+                            <span class="px-3 py-1 rounded-full bg-limeHighlight text-forest text-xs font-extrabold">06 補充實證：Gary Klein</span>
+                            <i data-lucide="zap" class="w-5 h-5 text-emeraldAccent"></i>
                         </div>
-                        <h3 class="text-lg font-bold text-white mb-2">自然情境決策與心智模擬</h3>
-                        <p class="text-xs text-stone-300 leading-relaxed">
-                            真實世界的專家並非把所有方案列成矩陣才決策，而是先辨識情境異常，再透過 <strong class="text-limeHighlight">Mental Simulation（心智模擬）</strong> 預演方案是否會在現實中失敗。
+                        <h3 class="text-lg font-bold text-forest mb-2">自然情境決策與心智模擬</h3>
+                        <p class="text-xs text-mutedText leading-relaxed mb-4">
+                            真實世界的專家並非把所有方案列成矩陣才決策，而是先辨識情境異常，再透過 <strong class="text-forest">Mental Simulation（心智模擬）</strong> 預演方案是否會在現實中失敗。
                         </p>
                     </div>
-                    <div class="mt-4 p-3 rounded-xl bg-forestLight border border-white/10 text-xs text-limeHighlight font-medium">
-                        💡 啟示：AI 可瞬間生成 10 個方案，但人必須負責設定評估標準與排除「誘人但錯誤」的選項。
+                    <div class="space-y-3">
+                        <div class="p-3 rounded-xl bg-canvas border border-sageBorder text-xs text-forest font-medium">
+                            💡 啟示：AI 可生成 10 個方案，但人必須負責排除「誘人但錯誤」的選項。
+                        </div>
+                        <div class="text-xs font-bold text-mutedText flex items-center justify-between pt-1">
+                            <span>點擊檢視深度學理與實務案例</span>
+                            <span>展開詳解 →</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SECTION 04: 兩類課程的驗收標準與實戰模擬題 -->
+    <!-- SECTION 04: 兩類課程的驗收標準與實戰模擬 -->
     <section id="sec-curriculum" class="py-16 sm:py-20 border-b border-sageBorder bg-white/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
                 <div>
                     <div class="text-xs font-extrabold tracking-widest text-emeraldAccent uppercase mb-2">
-                        SECTION 04 • CURRICULUM ASSESSMENT & RUBRICS
+                        SECTION 04 • CURRICULUM RUBRICS & SIMULATION
                     </div>
                     <h2 class="text-2xl sm:text-4xl font-black text-forest">
-                        兩類核心課程的雙軌驗收標準與判準
+                        兩類核心課程的雙軌驗收與評量模擬
                     </h2>
-                    <p class="text-mutedText mt-2 max-w-3xl text-sm sm:text-base">
-                        分水嶺濃縮為一句話：<strong class="text-forest">Execution 評量的是「答案品質」；Judgment 評量的是「為什麼這是值得回答的問題」。</strong>
+                    <p class="text-mutedText mt-2 max-w-2xl text-sm sm:text-base">
+                        Execution 評量的是「答案品質」；Judgment 評量的是「為什麼這是值得回答的問題」。切換下方領域檢視完整檢核表與實戰題。
                     </p>
                 </div>
 
-                <!-- 場景切換器 -->
+                <!-- 互動領域切換按鈕 -->
                 <div class="inline-flex p-1.5 rounded-2xl bg-forest text-white shadow-md self-start">
                     <button onclick="switchDomainTab('marketing')" id="tab-marketing" class="px-5 py-2.5 rounded-xl bg-limeHighlight text-forest font-extrabold text-xs sm:text-sm transition">
                         📢 產品定位與全通路行銷
@@ -769,38 +811,36 @@
                 </div>
             </div>
 
-            <!-- 動態內容區：對比表格 + 評量題與四級量表 -->
-            <div id="domain-content-area" class="space-y-8">
-                <!-- 由 JS 動態注入，預設顯示 Marketing -->
-            </div>
+            <!-- 動態內容容器（由 JS 渲染） -->
+            <div id="domain-content-area" class="space-y-8"></div>
         </div>
     </section>
 
-    <!-- SECTION 05: 教學架構（Mermaid）與評分權重轉移圖表 -->
+    <!-- SECTION 05: 教學與評量設計（雙成果物權重） -->
     <section id="sec-pedagogy" class="py-16 sm:py-20 border-b border-sageBorder">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="mb-10">
                 <div class="text-xs font-extrabold tracking-widest text-emeraldAccent uppercase mb-2">
-                    SECTION 05 • PEDAGOGY & ASSESSMENT WEIGHTS
+                    SECTION 05 • PEDAGOGY & ASSESSMENT ARCHITECTURE
                 </div>
                 <h2 class="text-2xl sm:text-4xl font-black text-forest">
                     從 Prompt Training 轉向 Judgment Training
                 </h2>
                 <p class="text-mutedText mt-2 max-w-3xl text-sm sm:text-base">
-                    依據 National Academies 的 Assessment Triangle（評量三角），總結性評量必須採用「雙成果物」：<strong class="text-forest">Artifact（成品 30%）+ Decision Record（決策紀錄 70%）</strong>。
+                    依據 National Academies 的 Assessment Triangle，若要培養判斷力，總結性評量必須採用「雙成果物（Artifact + Decision Record）」，讓成品漂亮程度不再佔 70–80%。
                 </p>
             </div>
 
-            <!-- 六階段教學架構 Mermaid -->
+            <!-- 六階段教學架構 Mermaid 流程圖 -->
             <div class="bg-white rounded-3xl border border-sageBorder shadow-sm overflow-hidden mb-10">
                 <div class="px-5 py-4 bg-canvas border-b border-sageBorder flex flex-wrap items-center justify-between gap-3">
                     <div class="flex items-center gap-2">
                         <span class="px-2.5 py-1 rounded-md bg-emeraldAccent text-white text-[11px] font-bold">6-STAGE PEDAGOGY</span>
                         <span class="font-bold text-sm sm:text-base text-forest">六階段判斷力教學與人機分工架構</span>
                     </div>
-                    <button onclick="openMermaidZoom('pedagogy')" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-forest text-limeHighlight text-xs font-bold hover:bg-forestLight transition">
-                        <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
-                        <span>放大檢視教學架構</span>
+                    <button onclick="openMermaidZoom('pedagogy')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-forest text-white text-xs font-bold hover:bg-forestLight transition">
+                        <i data-lucide="zoom-in" class="w-3.5 h-3.5 text-limeHighlight"></i>
+                        <span>放大檢視架構</span>
                     </button>
                 </div>
                 <div class="p-6 overflow-x-auto">
@@ -808,426 +848,340 @@
                 </div>
             </div>
 
-            <!-- 下方雙欄：三類形成性評量活動 + 評分權重甜甜圈圖 -->
+            <!-- 雙欄：三類形成性評量活動 + 雙成果物評分權重圓餅圖 -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                <!-- 左欄：三類形成性評量 + 雙評校準機制 -->
-                <div class="lg:col-span-7 space-y-5">
-                    <h3 class="text-xl font-bold text-forest">三類高遷移度「形成性評量」活動設計</h3>
+                <!-- 左欄：形成性評量活動 -->
+                <div class="lg:col-span-6 space-y-4">
+                    <h3 class="text-xl font-bold text-forest mb-2">三類形成性評量活動（促成跨情境遷移）</h3>
                     
-                    <div class="bg-white rounded-2xl p-5 border border-sageBorder shadow-sm flex gap-4">
-                        <div class="w-10 h-10 rounded-xl bg-forest text-limeHighlight font-black flex items-center justify-center shrink-0">01</div>
-                        <div>
-                            <h4 class="font-bold text-forest text-base">Contrast Cases（對比案例辨識）</h4>
-                            <p class="text-xs sm:text-sm text-mutedText mt-1">
-                                提供兩份表面都「寫得流暢漂亮」但策略定位與假設品質截然不同的 AI 產出，要求學員判別優劣並拆解背後的商業邏輯差異。
-                            </p>
+                    <div class="bg-white p-5 rounded-2xl border border-sageBorder shadow-sm">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-7 h-7 rounded-lg bg-limeHighlight text-forest font-black text-xs flex items-center justify-center">01</span>
+                            <h4 class="font-bold text-forest">Contrast Cases（對比案例判別）</h4>
                         </div>
+                        <p class="text-xs sm:text-sm text-mutedText leading-relaxed">
+                            提供兩份「文字與排版都寫得很好」、但策略假設與定位精準度截然不同的 AI 產出，要求學員辨識哪一份會導致商業風險。
+                        </p>
                     </div>
 
-                    <div class="bg-white rounded-2xl p-5 border border-sageBorder shadow-sm flex gap-4">
-                        <div class="w-10 h-10 rounded-xl bg-forest text-limeHighlight font-black flex items-center justify-center shrink-0">02</div>
-                        <div>
-                            <h4 class="font-bold text-forest text-base">AI Disagreement（人機分歧演練）</h4>
-                            <p class="text-xs sm:text-sm text-mutedText mt-1">
-                                強制學員在未看 AI 建議前先做出獨立判斷，接著檢視 AI 的不同意見，最後撰寫決策紀錄說明為何「採納」或「拒絕」AI 推薦。
-                            </p>
+                    <div class="bg-white p-5 rounded-2xl border border-sageBorder shadow-sm">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-7 h-7 rounded-lg bg-limeHighlight text-forest font-black text-xs flex items-center justify-center">02</span>
+                            <h4 class="font-bold text-forest">AI Disagreement（人機分歧辯證）</h4>
                         </div>
+                        <p class="text-xs sm:text-sm text-mutedText leading-relaxed">
+                            要求學員先獨立寫下初步判斷，再檢視 AI 建議，最後必須在 Decision Record 中明確論證「為何接受或拒絕 AI 的推薦」。
+                        </p>
                     </div>
 
-                    <div class="bg-white rounded-2xl p-5 border border-sageBorder shadow-sm flex gap-4">
-                        <div class="w-10 h-10 rounded-xl bg-forest text-limeHighlight font-black flex items-center justify-center shrink-0">03</div>
-                        <div>
-                            <h4 class="font-bold text-forest text-base">Exception Drills（突發例外壓力測試）</h4>
-                            <p class="text-xs sm:text-sm text-mutedText mt-1">
-                                先給正常情境，執行到一半突然加入「預算砍半、法規新限制、VIP 客訴或跨部門主管反對」，觀察學員能否即時重新定義問題（Reframing）。
-                            </p>
+                    <div class="bg-white p-5 rounded-2xl border border-sageBorder shadow-sm">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-7 h-7 rounded-lg bg-limeHighlight text-forest font-black text-xs flex items-center justify-center">03</span>
+                            <h4 class="font-bold text-forest">Exception Drills（突發例外壓力演練）</h4>
                         </div>
+                        <p class="text-xs sm:text-sm text-mutedText leading-relaxed">
+                            先給予標準案例，執行到一半突然加入「預算砍半、法規新限制、重大客訴或主管否決」等變數，測驗學員重新定義問題的能力。
+                        </p>
                     </div>
 
-                    <!-- 評分者校準提示 -->
-                    <div class="p-4 rounded-2xl bg-emeraldAccent/10 border border-emeraldAccent/25 text-xs sm:text-sm text-forest">
-                        <strong>🎯 評分信效度治理（Assessment Validity）：</strong>
-                        建立 Benchmark Cases 基準案例庫，要求兩位評分者先獨立評分再進行 Calibration（校準）；針對 Strategic Judgment 評量至少抽查 <strong class="text-emeraldAccent font-extrabold">20%–30% 雙評</strong>，確保評分一致性。
+                    <div class="p-4 rounded-2xl bg-forest text-white text-xs leading-relaxed">
+                        <strong class="text-limeHighlight">評分信度保障（Rater Calibration）：</strong> 建立 Benchmark Cases 基準案例，讓兩位評分者先獨立評分再進行校準，對 Strategy Judgment 類評量至少抽查 <strong class="text-limeHighlight">20–30% 雙評</strong>。
                     </div>
                 </div>
 
-                <!-- 右欄：雙成果物評分權重圖表 -->
-                <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-7 border border-sageBorder shadow-sm flex flex-col justify-between">
+                <!-- 右欄：雙成果物配分權重圖表 -->
+                <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-sageBorder shadow-sm flex flex-col justify-between">
                     <div>
-                        <span class="px-2.5 py-1 rounded-md bg-limeHighlight text-forest text-[11px] font-extrabold">SUMMATIVE RUBRIC WEIGHTS</span>
-                        <h3 class="text-xl font-bold text-forest mt-2">總結性評量：雙成果物配分結構</h3>
-                        <p class="text-xs sm:text-sm text-mutedText mt-1">
-                            「成品漂亮程度」從傳統的 70-80% 降至 <strong class="text-forest">30%</strong>，其餘 <strong class="text-forest">70%</strong> 全面考核 Decision Record 決策思維鏈。
+                        <span class="px-2.5 py-1 rounded-md bg-forest text-limeHighlight text-[11px] font-bold">SUMMATIVE RUBRIC WEIGHTS</span>
+                        <h3 class="text-xl font-bold text-forest mt-2">總結性評量「雙成果物」建議配分結構</h3>
+                        <p class="text-xs sm:text-sm text-mutedText mt-1 mb-4">
+                            Artifact（最終成品）僅佔 <strong class="text-forest">30%</strong>，其餘 <strong class="text-emeraldAccent">70%</strong> 全面聚焦於 Decision Record（決策推理與風險責任意識）。
                         </p>
                     </div>
-                    <div class="relative h-64 w-full my-4">
+                    <div class="relative h-64 sm:h-72 w-full">
                         <canvas id="weightChart"></canvas>
-                    </div>
-                    <div class="text-xs text-center text-mutedText bg-canvas py-2.5 px-3 rounded-xl font-medium">
-                        懸停圖表區塊可檢視各項評量細則與權重佔比
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SECTION 06: 治理政策、一年導入甘特圖與三層 KPI -->
+    <!-- SECTION 06: 治理、一年導入甘特圖與三層 KPI -->
     <section id="sec-roadmap" class="py-16 sm:py-20 border-b border-sageBorder bg-white/50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="mb-10">
                 <div class="text-xs font-extrabold tracking-widest text-emeraldAccent uppercase mb-2">
-                    SECTION 06 • AI GOVERNANCE, 12-MONTH ROADMAP & KPIS
+                    SECTION 06 • GOVERNANCE, 1-YEAR ROADMAP & KPI
                 </div>
                 <h2 class="text-2xl sm:text-4xl font-black text-forest">
-                    風險治理框架、一年導入甘特圖與三層成效 KPI
+                    合規治理分級、一年導入甘特圖與三層成效 KPI
                 </h2>
                 <p class="text-mutedText mt-2 max-w-3xl text-sm sm:text-base">
-                    呼應 NIST AI 600-1、歐盟 AI Act 透明度義務，以及臺灣 2026 年 1 月公布施行之《人工智慧基本法》與數發部 AI 風險分類框架。
+                    呼應 NIST GenAI 風險框架、臺灣 2026《人工智慧基本法》與 EU AI Act 透明度要求，建立 L1–L4 權限分級與一年落地節奏。
                 </p>
             </div>
 
-            <!-- 四級 AI 使用政策卡片 -->
-            <div class="mb-12">
-                <h3 class="text-lg font-bold text-forest mb-4 flex items-center gap-2">
-                    <i data-lucide="shield-check" class="w-5 h-5 text-emeraldAccent"></i>
-                    <span>企業四級 AI 使用授權與風險分級政策（L1 – L4）</span>
-                </h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div class="bg-white rounded-2xl p-5 border border-sageBorder shadow-sm">
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-xs font-extrabold">LEVEL 1 • 低風險</span>
-                            <span class="text-xs text-mutedText font-bold">人工抽查</span>
-                        </div>
-                        <h4 class="font-bold text-forest text-base mb-1">改寫、摘要、格式轉換</h4>
-                        <p class="text-xs text-mutedText leading-relaxed">
-                            可直接使用 GenAI 加速產出，採取事後人工抽查品質與格式一致性。
-                        </p>
+            <!-- L1-L4 四級 AI 使用政策 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+                <div class="bg-white rounded-2xl p-5 border border-sageBorder shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 rounded-lg bg-stone-200 text-forest text-xs font-black">LEVEL 1 • 低風險</span>
+                        <span class="text-xs font-bold text-emeraldAccent">人工抽查</span>
                     </div>
+                    <h4 class="font-bold text-forest text-base mb-1.5">改寫、摘要、格式轉換</h4>
+                    <p class="text-xs text-mutedText leading-relaxed">
+                        不涉及外部承諾或機密資料之例行文書整理，可直接使用 AI 生成並進行比例抽查。
+                    </p>
+                </div>
 
-                    <div class="bg-white rounded-2xl p-5 border border-sageBorder shadow-sm">
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="px-2.5 py-0.5 rounded-md bg-limeHighlight text-forest text-xs font-extrabold">LEVEL 2 • 中低風險</span>
-                            <span class="text-xs text-mutedText font-bold">人機驗證</span>
-                        </div>
-                        <h4 class="font-bold text-forest text-base mb-1">行銷文案、分析、內部簡報</h4>
-                        <p class="text-xs text-mutedText leading-relaxed">
-                            AI 生成初稿，必須經過人類事實查證（防範 Confabulation 幻覺）與定位校準。
-                        </p>
+                <div class="bg-white rounded-2xl p-5 border border-sageBorder shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-black">LEVEL 2 • 中低風險</span>
+                        <span class="text-xs font-bold text-emeraldAccent">AI生成 + 人驗證</span>
                     </div>
+                    <h4 class="font-bold text-forest text-base mb-1.5">行銷文案、分析、內部簡報</h4>
+                    <p class="text-xs text-mutedText leading-relaxed">
+                        防範 NIST 警告的 Confabulation（高信心虛構引文），必須經過事實查核與品牌定位驗證。
+                    </p>
+                </div>
 
-                    <div class="bg-white rounded-2xl p-5 border border-amber-300 shadow-sm">
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-xs font-extrabold">LEVEL 3 • 中高風險</span>
-                            <span class="text-xs text-amber-800 font-bold">責任人核准</span>
-                        </div>
-                        <h4 class="font-bold text-forest text-base mb-1">客戶承諾、合約、HR、財務</h4>
-                        <p class="text-xs text-mutedText leading-relaxed">
-                            僅限 AI 輔助草擬，必須由指定責任主管實質審查並簽核，嚴防機密與個資外洩。
-                        </p>
+                <div class="bg-white rounded-2xl p-5 border border-amber-300 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-black">LEVEL 3 • 中高風險</span>
+                        <span class="text-xs font-bold text-amber-700">指定責任人核准</span>
                     </div>
+                    <h4 class="font-bold text-forest text-base mb-1.5">客戶承諾、合約、HR、財務</h4>
+                    <p class="text-xs text-mutedText leading-relaxed">
+                        僅限 AI 輔助草擬，必須留存 AI 使用與修改紀錄，並由指定權責主管簽核負責。
+                    </p>
+                </div>
 
-                    <div class="bg-forest text-white rounded-2xl p-5 shadow-md">
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="px-2.5 py-0.5 rounded-md bg-rose-500 text-white text-xs font-extrabold">LEVEL 4 • 高風險紅線</span>
-                            <span class="text-xs text-limeHighlight font-bold">禁止自動決策</span>
-                        </div>
-                        <h4 class="font-bold text-white text-base mb-1">法律、重大人事、安全決策</h4>
-                        <p class="text-xs text-stone-300 leading-relaxed">
-                            AI 不得成為最終決策者，必須保留完整人類監督（Human Oversight）與稽核軌跡。
-                        </p>
+                <div class="bg-forest text-white rounded-2xl p-5 border border-forestLight shadow-md">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 rounded-lg bg-limeHighlight text-forest text-xs font-black">LEVEL 4 • 高風險紅線</span>
+                        <span class="text-xs font-bold text-limeHighlight">人類最終決策</span>
                     </div>
+                    <h4 class="font-bold text-white text-base mb-1.5">法律、重大人事、安全決策</h4>
+                    <p class="text-xs text-stone-300 leading-relaxed">
+                        AI 嚴禁成為最終決策者，必須落實嚴格的 Human Oversight 與可追溯稽核機制。
+                    </p>
                 </div>
             </div>
 
-            <!-- 一年導入甘特圖（Mermaid Gantt，特別強化放大檢視） -->
+            <!-- 一年導入甘特圖（可放大檢視） -->
             <div class="bg-white rounded-3xl border border-sageBorder shadow-md overflow-hidden mb-12">
                 <div class="px-5 py-4 bg-canvas border-b border-sageBorder flex flex-wrap items-center justify-between gap-3">
                     <div class="flex items-center gap-2.5">
                         <span class="px-2.5 py-1 rounded-md bg-forest text-limeHighlight text-[11px] font-extrabold">12-MONTH GANTT</span>
-                        <span class="font-bold text-sm sm:text-base text-forest">Execution × Judgment 企業培訓一年導入節奏表</span>
+                        <span class="font-bold text-sm sm:text-base text-forest">Execution × Judgment 企業培訓一年導入路徑圖</span>
                     </div>
                     <button onclick="openMermaidZoom('gantt')" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-emeraldAccent text-white text-xs font-bold hover:opacity-95 transition shadow-sm">
                         <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                        <span>全螢幕放大甘特圖（解決字小問題）</span>
+                        <span>全螢幕放大甘特圖（可拖曳平移）</span>
                     </button>
                 </div>
                 <div class="p-6 overflow-x-auto">
-                    <div id="mermaid-gantt-container" class="mermaid-wrapper min-w-[850px]"></div>
+                    <div id="mermaid-gantt-container" class="mermaid-wrapper min-w-[760px]"></div>
                 </div>
             </div>
 
-            <!-- 三層 KPI 追蹤矩陣 + 關鍵亮點指標 -->
-            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sageBorder shadow-sm">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+            <!-- 三層 KPI 追蹤表與 Wrong-work avoidance 亮點卡 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <div class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 border border-sageBorder shadow-sm">
+                    <h3 class="text-xl font-bold text-forest mb-1">三層動態成效追蹤 KPI 架構</h3>
+                    <p class="text-xs sm:text-sm text-mutedText mb-5">呼應 OECD 2026 報告，不以單純「課程滿意度」或「AI 工具使用率」作為唯一成效指標。</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[560px]">
+                            <thead>
+                                <tr class="border-b-2 border-forest text-xs font-extrabold uppercase text-forest bg-canvas">
+                                    <th class="py-3 px-3.5 rounded-tl-xl">導入階段</th>
+                                    <th class="py-3 px-3.5">Execution 執行指標</th>
+                                    <th class="py-3 px-3.5 bg-limeHighlight/30">Judgment 判斷指標</th>
+                                    <th class="py-3 px-3.5 rounded-tr-xl">Business 商業指標</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sageBorder text-xs sm:text-sm">
+                                <tr>
+                                    <td class="py-3.5 px-3.5 font-extrabold text-forest">0–3 個月</td>
+                                    <td class="py-3.5 px-3.5 text-mutedText">完成時間、錯誤率、AI 基礎使用率</td>
+                                    <td class="py-3.5 px-3.5 font-semibold text-forest bg-limeHighlight/10">問題定義分數、證據查證率</td>
+                                    <td class="py-3.5 px-3.5 text-mutedText">培訓成本、關鍵部門採用率</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3.5 px-3.5 font-extrabold text-forest">4–6 個月</td>
+                                    <td class="py-3.5 px-3.5 text-mutedText">返工率（Rework）、流程平均耗時</td>
+                                    <td class="py-3.5 px-3.5 font-semibold text-forest bg-limeHighlight/10">例外判斷準確度、跨案例 Transfer</td>
+                                    <td class="py-3.5 px-3.5 text-mutedText">行銷 CTR/CVR 增量、SOP 異常率</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3.5 px-3.5 font-extrabold text-forest">7–12 個月</td>
+                                    <td class="py-3.5 px-3.5 text-mutedText">自動化流程與品質長期穩定性</td>
+                                    <td class="py-3.5 px-3.5 font-semibold text-forest bg-limeHighlight/10">錯誤決策率下降、升級品質、假設驗證</td>
+                                    <td class="py-3.5 px-3.5 text-mutedText">品牌差異化、風險事件、決策週期縮短</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 亮點指標卡：Wrong-work avoidance -->
+                <div class="lg:col-span-4 bg-forest text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between border border-forestLight">
                     <div>
-                        <h3 class="text-xl font-bold text-forest">三層培訓成效衡量 KPI（0–12 個月演進）</h3>
-                        <p class="text-xs sm:text-sm text-mutedText mt-1">呼應 OECD 2026 報告：AI 培訓應與工作情境、責任治理及管理技能結合，而非僅看課程滿意度。</p>
-                    </div>
-                    <div class="p-3.5 rounded-2xl bg-limeHighlight/40 border border-limeBadge text-forest text-xs max-w-md">
-                        <strong class="font-extrabold flex items-center gap-1">
-                            <i data-lucide="award" class="w-4 h-4 text-emeraldAccent"></i>
-                            關鍵創新指標：Wrong-work avoidance
-                        </strong>
-                        <span class="block mt-1 text-forest/90">
-                            追蹤「有多少工作因為更早發現『不值得做』而被取消、重定義或合併」，直接量化策略判斷價值。
-                        </span>
-                    </div>
-                </div>
-
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse min-w-[680px]">
-                        <thead>
-                            <tr class="border-b-2 border-forest text-xs font-extrabold uppercase tracking-wider text-forest bg-canvas">
-                                <th class="py-3.5 px-4 rounded-tl-xl">導入階段</th>
-                                <th class="py-3.5 px-4">Execution 執行指標</th>
-                                <th class="py-3.5 px-4">Judgment 判斷指標</th>
-                                <th class="py-3.5 px-4 rounded-tr-xl">Business 商業影響指標</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-sageBorder text-sm">
-                            <tr class="hover:bg-canvas/60">
-                                <td class="py-4 px-4 font-extrabold text-emeraldAccent">0 – 3 個月<br><span class="text-xs font-normal text-mutedText">診斷與基線建立</span></td>
-                                <td class="py-4 px-4 text-forest">任務完成時間、初稿錯誤率、AI 工具基礎使用率</td>
-                                <td class="py-4 px-4 font-semibold text-forest">問題定義（Framing）評分、來源證據查證率</td>
-                                <td class="py-4 px-4 text-mutedText">培訓投入成本、雙軌工具與流程採用率</td>
-                            </tr>
-                            <tr class="hover:bg-canvas/60">
-                                <td class="py-4 px-4 font-extrabold text-emeraldAccent">4 – 6 個月<br><span class="text-xs font-normal text-mutedText">試點與部門擴散</span></td>
-                                <td class="py-4 px-4 text-forest">成品返工率（Rework rate）、端到端流程時間</td>
-                                <td class="py-4 px-4 font-semibold text-forest">例外情境判斷品質、跨案例遷移（Transfer）表現</td>
-                                <td class="py-4 px-4 text-mutedText">行銷活動 CTR / CVR 表現、SOP 執行異常率</td>
-                            </tr>
-                            <tr class="bg-limeHighlight/15 hover:bg-limeHighlight/25">
-                                <td class="py-4 px-4 font-extrabold text-forest">7 – 12 個月<br><span class="text-xs font-normal text-emeraldAccent">組織內化與驗證</span></td>
-                                <td class="py-4 px-4 text-forest">自動化流程比例與長期輸出品質穩定性</td>
-                                <td class="py-4 px-4 font-bold text-forest">錯誤決策率下降、風險升級品質、假設驗證嚴謹度</td>
-                                <td class="py-4 px-4 font-bold text-forest">品牌差異化記憶、風險事件數、營運成本、決策週期（Decision Cycle Time）與 <span class="underline decoration-emeraldAccent">Wrong-work avoidance</span></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 07: 結論行動指南與 27 篇參考文獻 -->
-    <section id="sec-references" class="py-16 sm:py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- 角色行動建議三欄 -->
-            <div class="mb-14">
-                <div class="text-xs font-extrabold tracking-widest text-emeraldAccent uppercase mb-2">
-                    SECTION 07 • ACTIONABLE RECOMMENDATIONS
-                </div>
-                <h2 class="text-2xl sm:text-3xl font-black text-forest mb-6">
-                    給企業三大關鍵角色的落地行動建議
-                </h2>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="bg-white rounded-3xl p-6 border border-sageBorder shadow-sm">
-                        <div class="w-10 h-10 rounded-xl bg-limeHighlight text-forest flex items-center justify-center font-black mb-4">
-                            <i data-lucide="pen-tool" class="w-5 h-5"></i>
-                        </div>
-                        <h3 class="text-lg font-bold text-forest mb-2">給課程設計者 (ID)</h3>
-                        <p class="text-xs sm:text-sm text-mutedText leading-relaxed">
-                            將每門技能課拆成 Execution 與 Judgment 兩層目標。文案課不能只教生成標題，SOP 課不能只教產生流程；<strong class="text-forest">至少一半的高階活動必須要求問題重構、取捨與反證</strong>。
+                        <span class="px-3 py-1 rounded-full bg-limeHighlight text-forest text-xs font-black uppercase">CORE NORTH STAR KPI</span>
+                        <h3 class="text-2xl font-black text-white mt-4 leading-snug">
+                            Wrong-Work Avoidance<br>
+                            <span class="text-limeHighlight text-lg">「無效工作避免率」</span>
+                        </h3>
+                        <p class="text-xs sm:text-sm text-stone-300 mt-4 leading-relaxed">
+                            傳統培訓極少衡量、卻最能直接反映「先做對的事情」商業價值的指標：
                         </p>
-                    </div>
-
-                    <div class="bg-white rounded-3xl p-6 border border-sageBorder shadow-sm">
-                        <div class="w-10 h-10 rounded-xl bg-forest text-limeHighlight flex items-center justify-center font-black mb-4">
-                            <i data-lucide="briefcase" class="w-5 h-5"></i>
+                        <div class="mt-4 p-4 rounded-2xl bg-forestLight border border-white/10 text-sm font-bold text-limeHighlight leading-relaxed">
+                            「統計有多少原本會投入執行的專案、文案或流程，因為團隊更早發現『不值得做』而被取消、重定義或合併。」
                         </div>
-                        <h3 class="text-lg font-bold text-forest mb-2">給企業與部門主管</h3>
-                        <p class="text-xs sm:text-sm text-mutedText leading-relaxed">
-                            切勿只把 AI 導入 KPI 設為「使用率、產量或時間節省」。應同步追蹤<strong class="text-forest">決策品質、AI 推薦被拒絕比例（健康懷疑）、重大例外處理與風險事件</strong>。
-                        </p>
                     </div>
-
-                    <div class="bg-white rounded-3xl p-6 border border-sageBorder shadow-sm">
-                        <div class="w-10 h-10 rounded-xl bg-emeraldAccent text-white flex items-center justify-center font-black mb-4">
-                            <i data-lucide="users" class="w-5 h-5"></i>
-                        </div>
-                        <h3 class="text-lg font-bold text-forest mb-2">給 HR / L&D 學習發展</h3>
-                        <p class="text-xs sm:text-sm text-mutedText leading-relaxed">
-                            將能力架構升級為三階：<strong class="text-forest">AI Literacy → AI Execution → AI Judgment</strong>，並對齊臺灣 2026《AI 產業人才認定指引 3.0》的治理素養與人機協作標準。
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 27 篇參考文獻可折疊檢索區 -->
-            <div class="bg-white rounded-3xl border border-sageBorder shadow-sm overflow-hidden">
-                <button onclick="toggleReferences()" class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-canvas/60 transition">
-                    <div class="flex items-center gap-3">
-                        <span class="px-2.5 py-1 rounded-md bg-forest text-white text-xs font-bold">REFERENCES</span>
-                        <span class="font-bold text-base sm:text-lg text-forest">完整學術實證與政策法規參考文獻（共 27 項註釋來源）</span>
-                    </div>
-                    <i id="ref-chevron" data-lucide="chevron-down" class="w-5 h-5 text-forest transition-transform duration-200"></i>
-                </button>
-                <div id="references-list" class="hidden px-6 pb-6 pt-3 border-t border-sageBorder space-y-4">
-                    <!-- 即時文獻關鍵字過濾框 -->
-                    <div class="relative max-w-md">
-                        <i data-lucide="search" class="w-4 h-4 text-mutedText absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                        <input type="text" id="ref-search-input" oninput="filterReferences()" placeholder="輸入關鍵字篩選文獻（如：BCG、NIST、臺灣、NBER...）"
-                               class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-canvas border border-sageBorder text-xs sm:text-sm text-forest focus:outline-none focus:border-emeraldAccent">
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-mutedText" id="ref-items-grid">
-                        <!-- 由 JS 填入 27 筆文獻 -->
+                    <div class="mt-6 pt-4 border-t border-white/10 text-xs text-stone-300">
+                        人才認證進階路徑：<br>
+                        <strong class="text-white">AI Literacy → AI Execution → AI Judgment</strong>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SECTION 08: 平台創作者 TONY 楊文澤 老師簡介 -->
-    <section id="sec-creator" class="py-16 sm:py-20 border-t border-sageBorder bg-white/70">
+    <!-- 平台創作者 TONY 顧問簡介專區 -->
+    <section id="sec-creator" class="py-16 sm:py-20 border-b border-sageBorder bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="mb-10">
                 <div class="text-xs font-extrabold tracking-widest text-emeraldAccent uppercase mb-2">
-                    PLATFORM CREATOR & LEAD CONSULTANT
+                    CREATOR & PRINCIPAL CONSULTANT
                 </div>
                 <h2 class="text-2xl sm:text-4xl font-black text-forest">
-                    平台創作者簡介｜TONY 楊文澤 老師
+                    平台創作者與課程架構設計顧問
                 </h2>
             </div>
 
-            <div class="bg-white rounded-3xl border border-sageBorder shadow-md overflow-hidden">
-                <div class="grid grid-cols-1 lg:grid-cols-12">
-                    <!-- 左欄：深色個人名片與頭像 -->
-                    <div class="lg:col-span-4 bg-forest text-white p-7 sm:p-9 flex flex-col items-center text-center justify-center border-b lg:border-b-0 lg:border-r border-forestLight">
+            <div class="bg-canvas rounded-3xl p-6 sm:p-10 border border-sageBorder shadow-sm">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                    <!-- 左欄：顧問頭像與核心定位 -->
+                    <div class="lg:col-span-4 flex flex-col items-center lg:items-start text-center lg:text-left">
                         <div class="relative mb-5">
-                            <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-3xl overflow-hidden border-4 border-limeHighlight shadow-xl bg-forestLight">
-                                <img src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1787580326393_ChatGPT%20Image%202026%E5%B9%B46%E6%9C%8819%E6%97%A5%20%E4%B8%8A%E5%8D%8811_16_14.png?alt=media&token=3c85de41-f36f-46e5-a97a-7bc7eb83a027" 
-                                     alt="TONY 楊文澤 老師頭像" 
-                                     onerror="this.onerror=null; this.src='https://placehold.co/320x320/1E312B/D9F97A?text=TONY';"
-                                     class="w-full h-full object-cover">
-                            </div>
-                            <span class="absolute -bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-limeHighlight text-forest text-[11px] font-black tracking-wider whitespace-nowrap shadow-md">
-                                AI 賦能策略顧問
+                            <img src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1787580326393_ChatGPT%20Image%202026%E5%B9%B46%E6%9C%8819%E6%97%A5%20%E4%B8%8A%E5%8D%8811_16_14.png?alt=media&token=3c85de41-f36f-46e5-a97a-7bc7eb83a027" 
+                                 alt="TONY 楊文澤 老師" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/320x320/14211D/D9F97A?text=TONY';"
+                                 class="w-40 h-40 sm:w-48 sm:h-48 rounded-3xl object-cover border-4 border-white shadow-xl bg-forest">
+                            <span class="absolute -bottom-3 left-1/2 -translate-x-1/2 lg:left-4 lg:translate-x-0 px-3.5 py-1 rounded-full bg-forest text-limeHighlight text-xs font-extrabold shadow-md whitespace-nowrap">
+                                資深 AI 科技顧問
                             </span>
                         </div>
 
-                        <h3 class="text-2xl font-black text-white mt-2">TONY 楊文澤 老師</h3>
-                        <div class="mt-3 flex flex-wrap justify-center gap-2">
-                            <span class="px-3 py-1 rounded-full bg-forestLight border border-white/15 text-xs font-semibold text-limeHighlight">資深數位行銷科技顧問</span>
-                            <span class="px-3 py-1 rounded-full bg-forestLight border border-white/15 text-xs font-semibold text-stone-200">生成式 AI 創作者</span>
-                            <span class="px-3 py-1 rounded-full bg-forestLight border border-white/15 text-xs font-semibold text-stone-200">創業導師</span>
+                        <h3 class="text-2xl sm:text-3xl font-black text-forest mt-2">TONY 楊文澤 老師</h3>
+                        <div class="flex flex-wrap justify-center lg:justify-start gap-2 mt-3">
+                            <span class="px-3 py-1 rounded-full bg-emeraldAccent/10 text-emeraldAccent text-xs font-bold">資深數位行銷科技顧問</span>
+                            <span class="px-3 py-1 rounded-full bg-limeHighlight text-forest text-xs font-bold">生成式 AI 創作者</span>
+                            <span class="px-3 py-1 rounded-full bg-stone-200 text-forest text-xs font-bold">創業導師</span>
                         </div>
 
-                        <!-- 現職 Current -->
-                        <div class="w-full mt-7 pt-6 border-t border-white/10 text-left">
-                            <div class="text-[11px] font-extrabold tracking-widest text-limeHighlight uppercase mb-2.5 flex items-center gap-1.5">
-                                <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
-                                <span>現職 CURRENT</span>
+                        <!-- 現職與學歷卡片 -->
+                        <div class="w-full mt-6 space-y-4 text-left">
+                            <div class="p-4 rounded-2xl bg-white border border-sageBorder">
+                                <div class="text-xs font-extrabold uppercase tracking-wider text-emeraldAccent mb-2">現職 Current</div>
+                                <ul class="space-y-1.5 text-xs sm:text-sm font-semibold text-forest">
+                                    <li>▪ 龍華科大 數位行銷講師</li>
+                                    <li>▪ 智策慧 品牌行銷科技顧問</li>
+                                </ul>
                             </div>
-                            <ul class="space-y-2 text-xs sm:text-sm text-stone-200">
-                                <li class="flex items-start gap-2">
-                                    <span class="text-limeHighlight font-bold">▪</span>
-                                    <span>龍華科大 數位行銷講師</span>
-                                </li>
-                                <li class="flex items-start gap-2">
-                                    <span class="text-limeHighlight font-bold">▪</span>
-                                    <span>智策慧 品牌行銷科技顧問</span>
-                                </li>
+
+                            <div class="p-4 rounded-2xl bg-white border border-sageBorder">
+                                <div class="text-xs font-extrabold uppercase tracking-wider text-emeraldAccent mb-2">學歷 Education</div>
+                                <ul class="space-y-1.5 text-xs sm:text-sm text-forest">
+                                    <li>▪ 台大 EMBA 商學組</li>
+                                    <li>▪ 美國 Arizona State University 互動多媒體設計</li>
+                                    <li>▪ 北科大 工業設計</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 右欄：產業經歷與專家授課實績 -->
+                    <div class="lg:col-span-8 space-y-6">
+                        <div class="p-6 rounded-2xl bg-white border border-sageBorder">
+                            <div class="flex items-center gap-2 mb-3">
+                                <i data-lucide="briefcase" class="w-4 h-4 text-emeraldAccent"></i>
+                                <h4 class="text-base font-extrabold text-forest">產業與高階管理經歷 Experience</h4>
+                            </div>
+                            <ul class="space-y-2 text-xs sm:text-sm text-forest leading-relaxed">
+                                <li>▪ <strong>脈動心聯股份有限公司</strong> 創辦人暨執行長</li>
+                                <li>▪ <strong>宏碁集團建碁 AOPEN</strong> 整合營銷處處長 / 全球品牌行銷總監 / 企業發言人</li>
+                                <li>▪ <strong>台灣數位看板多媒體聯盟 (DSMA)</strong> 副會長</li>
                             </ul>
                         </div>
-                    </div>
 
-                    <!-- 右欄：經歷、學歷與專家授課經歷 -->
-                    <div class="lg:col-span-8 p-7 sm:p-9 space-y-7">
-                        <!-- 經歷與學歷雙欄 -->
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <!-- 經歷 Experience -->
-                            <div class="p-5 rounded-2xl bg-canvas border border-sageBorder">
-                                <div class="text-xs font-extrabold tracking-widest text-emeraldAccent uppercase mb-3 flex items-center gap-1.5">
-                                    <i data-lucide="award" class="w-4 h-4"></i>
-                                    <span>經歷 EXPERIENCE</span>
+                        <div class="p-6 rounded-2xl bg-forest text-white shadow-lg">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="award" class="w-5 h-5 text-limeHighlight"></i>
+                                    <h4 class="text-base sm:text-lg font-extrabold text-white">專家授課與企業內訓實績</h4>
                                 </div>
-                                <ul class="space-y-2.5 text-xs sm:text-sm text-forest leading-relaxed">
-                                    <li class="flex items-start gap-2">
-                                        <span class="text-emeraldAccent font-black">▪</span>
-                                        <span><strong>脈動心聯股份有限公司</strong> 創辦人暨執行長</span>
-                                    </li>
-                                    <li class="flex items-start gap-2">
-                                        <span class="text-emeraldAccent font-black">▪</span>
-                                        <span><strong>宏碁集團建碁 AOPEN</strong> 整合營銷處處長 / 全球品牌行銷總監 / 企業發言人</span>
-                                    </li>
-                                    <li class="flex items-start gap-2">
-                                        <span class="text-emeraldAccent font-black">▪</span>
-                                        <span><strong>台灣數位看板多媒體聯盟 (DSMA)</strong> 副會長</span>
-                                    </li>
-                                </ul>
+                                <span class="px-2.5 py-1 rounded-full bg-limeBadge text-forest text-[11px] font-extrabold">2021–2026 實戰累積</span>
                             </div>
-
-                            <!-- 學歷 Education -->
-                            <div class="p-5 rounded-2xl bg-canvas border border-sageBorder">
-                                <div class="text-xs font-extrabold tracking-widest text-emeraldAccent uppercase mb-3 flex items-center gap-1.5">
-                                    <i data-lucide="graduation-cap" class="w-4 h-4"></i>
-                                    <span>學歷 EDUCATION</span>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-stone-200">
+                                <div class="p-3 rounded-xl bg-forestLight/90 border border-white/10">
+                                    ▪ CPC 生產力中心 經營管理顧問師班 / 中小企業成長創價能量 講師
                                 </div>
-                                <ul class="space-y-2.5 text-xs sm:text-sm text-forest leading-relaxed">
-                                    <li class="flex items-start gap-2">
-                                        <span class="text-emeraldAccent font-black">▪</span>
-                                        <span><strong>台大 EMBA</strong> 商學組</span>
-                                    </li>
-                                    <li class="flex items-start gap-2">
-                                        <span class="text-emeraldAccent font-black">▪</span>
-                                        <span><strong>美國 Arizona State University</strong> 互動多媒體設計</span>
-                                    </li>
-                                    <li class="flex items-start gap-2">
-                                        <span class="text-emeraldAccent font-black">▪</span>
-                                        <span><strong>北科大</strong> 工業設計</span>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- 專家授課經歷 -->
-                        <div class="p-5 sm:p-6 rounded-2xl bg-limeHighlight/15 border border-limeBadge">
-                            <div class="text-xs font-extrabold tracking-widest text-forest uppercase mb-3.5 flex items-center gap-2">
-                                <span class="px-2 py-0.5 rounded bg-forest text-limeHighlight text-[10px]">LECTURE & ENTERPRISE TRAINING</span>
-                                <span>專家授課經歷</span>
-                            </div>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2.5 text-xs sm:text-sm text-forest">
-                                <div class="flex items-start gap-2">
-                                    <span class="text-emeraldAccent font-black">▪</span>
-                                    <span>CPC 生產力中心 經營管理顧問師班 / 中小企業成長創價能量 講師</span>
+                                <div class="p-3 rounded-xl bg-forestLight/90 border border-white/10">
+                                    ▪ 台大 EMBA / 長榮 EMBA / 北科大 / 政大 / 世新 業師
                                 </div>
-                                <div class="flex items-start gap-2">
-                                    <span class="text-emeraldAccent font-black">▪</span>
-                                    <span>台大 EMBA / 長榮 EMBA / 北科大 / 政大 / 世新 業師</span>
+                                <div class="p-3 rounded-xl bg-forestLight/90 border border-white/10">
+                                    ▪ 2021 MarTech 行銷科技行銷長認證班 講師
                                 </div>
-                                <div class="flex items-start gap-2">
-                                    <span class="text-emeraldAccent font-black">▪</span>
-                                    <span>2021 MarTech 行銷科技行銷長認證班 講師</span>
+                                <div class="p-3 rounded-xl bg-forestLight/90 border border-white/10">
+                                    ▪ 2021/2024/2025 T大使與產業尖兵 講師
                                 </div>
-                                <div class="flex items-start gap-2">
-                                    <span class="text-emeraldAccent font-black">▪</span>
-                                    <span>2021 / 2024 / 2025 T大使與產業尖兵 講師</span>
+                                <div class="p-3 rounded-xl bg-forestLight/90 border border-white/10">
+                                    ▪ 2025-2026 新光人壽 AI 工具應用 / AI指導員 企業內訓講師
                                 </div>
-                                <div class="flex items-start gap-2">
-                                    <span class="text-emeraldAccent font-black">▪</span>
-                                    <span>2025–2026 新光人壽 AI 工具應用 / AI指導員 企業內訓講師</span>
+                                <div class="p-3 rounded-xl bg-forestLight/90 border border-white/10">
+                                    ▪ 2026 英業達 流程改造與AI協作 企業內訓講師
                                 </div>
-                                <div class="flex items-start gap-2">
-                                    <span class="text-emeraldAccent font-black">▪</span>
-                                    <span>2026 英業達 流程改造與 AI 協作 企業內訓講師</span>
+                                <div class="p-3 rounded-xl bg-forestLight/90 border border-white/10">
+                                    ▪ 2026 聯經數位 / 阿聰師 / 六角國際 AI商業應用 企業內訓講師
                                 </div>
-                                <div class="flex items-start gap-2">
-                                    <span class="text-emeraldAccent font-black">▪</span>
-                                    <span>2026 聯經數位 / 阿聰師 / 六角國際 AI 商業應用 企業內訓講師</span>
+                                <div class="p-3 rounded-xl bg-forestLight/90 border border-white/10">
+                                    ▪ 2026 國軍軍官管理課程 培訓講師
                                 </div>
-                                <div class="flex items-start gap-2">
-                                    <span class="text-emeraldAccent font-black">▪</span>
-                                    <span>2026 國軍軍官管理課程 培訓講師</span>
-                                </div>
-                                <div class="flex items-start gap-2 md:col-span-2">
-                                    <span class="text-emeraldAccent font-black">▪</span>
-                                    <span>2026 公寓大廈管理商業同業公會 AI 產業應用 企業講師</span>
+                                <div class="p-3 rounded-xl bg-forestLight/90 border border-white/10 md:col-span-2">
+                                    ▪ 2026 公寓大廈管理商業同業公會 AI產業應用 企業講師
                                 </div>
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 參考文獻區（支援關鍵字即時篩選） -->
+    <section id="sec-references" class="py-12 bg-canvas">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl border border-sageBorder p-6 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-extrabold text-emeraldAccent uppercase tracking-wider">ACADEMIC & REGULATORY CITATIONS</span>
+                        <h3 class="text-lg sm:text-xl font-bold text-forest mt-0.5">研究參考文獻與法規依據（共 27 項註釋來源）</h3>
+                    </div>
+                    <button onclick="toggleReferences()" id="btn-toggle-ref" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-forest text-white text-xs font-bold hover:bg-forestLight transition">
+                        <span>展開 / 收合完整文獻清單</span>
+                        <i data-lucide="chevron-down" id="ref-chevron" class="w-4 h-4 transition-transform"></i>
+                    </button>
+                </div>
+
+                <div id="references-list" class="hidden mt-6 pt-6 border-t border-sageBorder space-y-4">
+                    <div class="relative max-w-md">
+                        <i data-lucide="search" class="w-4 h-4 text-mutedText absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="ref-search-input" oninput="filterReferences()" placeholder="輸入關鍵字篩選文獻（如：BCG、NIST、臺灣、NBER...）" 
+                               class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-canvas border border-sageBorder text-xs sm:text-sm text-forest focus:outline-none focus:border-emeraldAccent">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-mutedText" id="ref-items-grid"></div>
                 </div>
             </div>
         </div>
@@ -1535,245 +1489,419 @@ gantt
 
         function initCharts() {
             // 1. BCG Jagged Frontier Chart
-            const ctx1 = document.getElementById('frontierChart').getContext('2d');
-            frontierChartInstance = new Chart(ctx1, {
-                type: 'bar',
-                data: {
-                    labels: ['AI 能力邊界內任務（創意與分析）', '超出 AI 能力邊界任務（複雜商業判斷）'],
-                    datasets: [
-                        {
-                            label: '未使用 AI（純人工基準）',
-                            data: [100, 100],
-                            backgroundColor: '#C4CCC2',
-                            borderRadius: 8,
+            const canvas1 = document.getElementById('frontierChart');
+            if (canvas1) {
+                const ctx1 = canvas1.getContext('2d');
+                frontierChartInstance = new Chart(ctx1, {
+                    type: 'bar',
+                    data: {
+                        labels: ['AI 能力邊界內任務（創意與分析）', '超出 AI 能力邊界任務（複雜商業判斷）'],
+                        datasets: [
+                            {
+                                label: '未使用 AI（純人工基準）',
+                                data: [100, 100],
+                                backgroundColor: '#C4CCC2',
+                                borderRadius: 8,
+                            },
+                            {
+                                label: '使用 GPT-4（無批判性驗證）',
+                                data: [140, 81],
+                                backgroundColor: ['#1B5E48', '#E11D48'],
+                                borderRadius: 8,
+                            },
+                            {
+                                label: '人機協作 + Judgment 驗證（目標態）',
+                                data: [145, 118],
+                                backgroundColor: '#D9F97A',
+                                borderColor: '#14211D',
+                                borderWidth: 1.5,
+                                borderRadius: 8,
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { font: { family: 'Inter, Noto Sans TC', size: 12, weight: 'bold' }, color: '#14211D' }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: (ctx) => `${ctx.dataset.label}: 品質指數 ${ctx.raw} (基準=100)`
+                                }
+                            }
                         },
-                        {
-                            label: '使用 GPT-4（無批判性驗證）',
-                            data: [140, 81],
-                            backgroundColor: ['#1B5E48', '#E11D48'],
-                            borderRadius: 8,
-                        },
-                        {
-                            label: '人機協作 + Judgment 驗證（目標態）',
-                            data: [145, 118],
-                            backgroundColor: '#D9F97A',
-                            borderColor: '#14211D',
-                            borderWidth: 1.5,
-                            borderRadius: 8,
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: { font: { family: 'Inter, Noto Sans TC', size: 12, weight: 'bold' }, color: '#14211D' }
-                        },
-                        tooltip: {
-                            callbacks: {
-                                label: (ctx) => `${ctx.dataset.label}: 品質指數 ${ctx.raw} (基準=100)`
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 165,
+                                title: { display: true, text: '任務品質與正確率指數 (基準=100)', font: { size: 11, weight: 'bold' } },
+                                grid: { color: '#E2E6DC' }
+                            },
+                            x: {
+                                grid: { display: false },
+                                ticks: { font: { weight: 'bold', size: 12 }, color: '#14211D' }
                             }
                         }
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            max: 165,
-                            title: { display: true, text: '任務品質與正確率指數 (基準=100)', font: { size: 11, weight: 'bold' } },
-                            grid: { color: '#E2E6DC' }
-                        },
-                        x: {
-                            grid: { display: false },
-                            ticks: { font: { weight: 'bold', size: 12 }, color: '#14211D' }
-                        }
                     }
-                }
-            });
+                });
+            }
 
             // 2. Impact Chart
-            const ctx2 = document.getElementById('impactChart').getContext('2d');
-            impactChartInstance = new Chart(ctx2, {
-                type: 'bar',
-                data: {
-                    labels: ['專業寫作耗時縮減', '專業寫作品質提升', '客服平均生產力', 'GenAI 個人化影片互動'],
-                    datasets: [{
-                        label: '實證變化幅度 (%)',
-                        data: [40, 18, 14, 7.5],
-                        backgroundColor: ['#14211D', '#1B5E48', '#2E7D63', '#D9F97A'],
-                        borderColor: '#14211D',
-                        borderWidth: 1,
-                        borderRadius: 8
-                    }]
-                },
-                options: {
-                    indexAxis: 'y',
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            callbacks: {
-                                label: (ctx) => {
-                                    const notes = [
-                                        'Noy & Zhang: 完成時間下降約 40%',
-                                        'Noy & Zhang: 產出品質提升約 18%',
-                                        'Brynjolfsson et al.: 5,179 名客服平均提升 14%',
-                                        '實地研究: 互動率提高 6-9 個百分點'
-                                    ];
-                                    return notes[ctx.dataIndex];
+            const canvas2 = document.getElementById('impactChart');
+            if (canvas2) {
+                const ctx2 = canvas2.getContext('2d');
+                impactChartInstance = new Chart(ctx2, {
+                    type: 'bar',
+                    data: {
+                        labels: ['專業寫作耗時縮減', '專業寫作品質提升', '客服平均生產力', 'GenAI 個人化影片互動'],
+                        datasets: [{
+                            label: '實證變化幅度 (%)',
+                            data: [40, 18, 14, 7.5],
+                            backgroundColor: ['#14211D', '#1B5E48', '#2E7D63', '#D9F97A'],
+                            borderColor: '#14211D',
+                            borderWidth: 1,
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: (ctx) => {
+                                        const notes = [
+                                            'Noy & Zhang: 完成時間下降約 40%',
+                                            'Noy & Zhang: 產出品質提升約 18%',
+                                            'Brynjolfsson et al.: 5,179 名客服平均提升 14%',
+                                            '實地研究: 互動率提高 6-9 個百分點'
+                                        ];
+                                        return notes[ctx.dataIndex];
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                max: 50,
+                                ticks: { callback: (v) => v + '%' },
+                                grid: { color: '#E2E6DC' }
+                            },
+                            y: {
+                                grid: { display: false },
+                                ticks: { font: { weight: 'bold', size: 11 }, color: '#14211D' }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 3. Weight Doughnut Chart
+            const canvas3 = document.getElementById('weightChart');
+            if (canvas3) {
+                const ctx3 = canvas3.getContext('2d');
+                weightChartInstance = new Chart(ctx3, {
+                    type: 'doughnut',
+                    data: {
+                        labels: [
+                            '最終成品 Execution Quality (30%)',
+                            '問題定義 Problem Framing (20%)',
+                            '證據與假設驗證 (15%)',
+                            '替代方案與取捨 (15%)',
+                            '風險與例外判斷 (10%)',
+                            'AI 驗證與責任意識 (10%)'
+                        ],
+                        datasets: [{
+                            data: [30, 20, 15, 15, 10, 10],
+                            backgroundColor: [
+                                '#94A39B',
+                                '#14211D',
+                                '#1B5E48',
+                                '#2F8568',
+                                '#A3E635',
+                                '#D9F97A'
+                            ],
+                            borderWidth: 2,
+                            borderColor: '#FFFFFF'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '58%',
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    boxWidth: 12,
+                                    padding: 10,
+                                    font: { family: 'Inter, Noto Sans TC', size: 11, weight: 'bold' },
+                                    color: '#14211D'
                                 }
                             }
                         }
-                    },
-                    scales: {
-                        x: {
-                            beginAtZero: true,
-                            max: 50,
-                            ticks: { callback: (v) => v + '%' },
-                            grid: { color: '#E2E6DC' }
-                        },
-                        y: {
-                            grid: { display: false },
-                            ticks: { font: { weight: 'bold', size: 11 }, color: '#14211D' }
-                        }
                     }
-                }
-            });
-
-            // 3. Weight Doughnut Chart
-            const ctx3 = document.getElementById('weightChart').getContext('2d');
-            weightChartInstance = new Chart(ctx3, {
-                type: 'doughnut',
-                data: {
-                    labels: [
-                        '最終成品 Execution Quality (30%)',
-                        '問題定義 Problem Framing (20%)',
-                        '證據與假設驗證 (15%)',
-                        '替代方案與取捨 (15%)',
-                        '風險與例外判斷 (10%)',
-                        'AI 驗證與責任意識 (10%)'
-                    ],
-                    datasets: [{
-                        data: [30, 20, 15, 15, 10, 10],
-                        backgroundColor: [
-                            '#94A39B',
-                            '#14211D',
-                            '#1B5E48',
-                            '#2F8568',
-                            '#A3E635',
-                            '#D9F97A'
-                        ],
-                        borderWidth: 2,
-                        borderColor: '#FFFFFF'
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: '58%',
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: {
-                                boxWidth: 12,
-                                padding: 10,
-                                font: { family: 'Inter, Noto Sans TC', size: 11, weight: 'bold' },
-                                color: '#14211D'
-                            }
-                        }
-                    }
-                }
-            });
+                });
+            }
         }
 
         function updateFrontierChart(mode) {
+            if (!frontierChartInstance) return;
             const btnAll = document.getElementById('btn-frontier-all');
-            const btnOut = document.getElementById('btn-frontier-outside');
-            if (mode === 'all') {
+            const btnOutside = document.getElementById('btn-frontier-outside');
+
+            if (mode === 'outside') {
+                btnOutside.className = 'px-3 py-1.5 rounded-lg bg-forest text-white transition';
+                btnAll.className = 'px-3 py-1.5 rounded-lg text-mutedText hover:text-forest transition';
+                frontierChartInstance.data.labels = ['超出 AI 能力邊界任務（複雜商業判斷與例外處理）'];
+                frontierChartInstance.data.datasets[0].data = [100];
+                frontierChartInstance.data.datasets[1].data = [81];
+                frontierChartInstance.data.datasets[1].backgroundColor = ['#E11D48'];
+                frontierChartInstance.data.datasets[2].data = [118];
+            } else {
                 btnAll.className = 'px-3 py-1.5 rounded-lg bg-forest text-white transition';
-                btnOut.className = 'px-3 py-1.5 rounded-lg text-mutedText hover:text-forest transition';
+                btnOutside.className = 'px-3 py-1.5 rounded-lg text-mutedText hover:text-forest transition';
                 frontierChartInstance.data.labels = ['AI 能力邊界內任務（創意與分析）', '超出 AI 能力邊界任務（複雜商業判斷）'];
                 frontierChartInstance.data.datasets[0].data = [100, 100];
                 frontierChartInstance.data.datasets[1].data = [140, 81];
                 frontierChartInstance.data.datasets[1].backgroundColor = ['#1B5E48', '#E11D48'];
                 frontierChartInstance.data.datasets[2].data = [145, 118];
-            } else {
-                btnOut.className = 'px-3 py-1.5 rounded-lg bg-forest text-white transition';
-                btnAll.className = 'px-3 py-1.5 rounded-lg text-mutedText hover:text-forest transition';
-                frontierChartInstance.data.labels = ['超出 AI 能力邊界任務（盲目依賴 AI 導致錯誤率上升 19 個百分點）'];
-                frontierChartInstance.data.datasets[0].data = [100];
-                frontierChartInstance.data.datasets[1].data = [81];
-                frontierChartInstance.data.datasets[1].backgroundColor = ['#E11D48'];
-                frontierChartInstance.data.datasets[2].data = [118];
             }
             frontierChartInstance.update();
         }
 
-        // 課程驗收矩陣資料（行銷 vs 營運）
+        // 五大管理學與學習科學理論深度解析資料庫
+        const theoryDeepDives = {
+            drucker: {
+                tag: '01 管理學起點 • DRUCKER EFFECTIVENESS VS. EFFICIENCY',
+                title: 'Peter Drucker 效率與效能論：Doing the Right Things Well',
+                quote: '「效率是把事情做對（Doing things right）；效能是做對的事情（Doing the right things）。」— Drucker Institute 進一步定義現代企業效能為『把對的事情做好（Doing the right things well）』。',
+                mechanism: 'Efficiency（效率）衡量的是資源投入與產出的比率（如每小時產出幾篇文案、縮短多少工時），屬於封閉系統內的最佳化；Effectiveness（效能）則衡量組織是否將稀缺資源投入在真正能創造顧客價值與策略突破的目標上。',
+                aiTrap: '生成式 AI 是史上最強大的「效率放大器」，能將執行邊際成本壓低至趨近於零。然而，當組織只用 KPI 衡量 AI 使用率與產量時，會誘發「高速盲動陷阱」——員工用極高效率產出大量無效報告、無人閱讀的 SOP 與同質化廣告，加速資源錯配。',
+                pedagogy: '課程設計必須打破「單一產出導向」，在每項實作前強制設置「目標正當性檢核（Goal Justification Gate）」，要求學員先證明為何該任務值得投入，才允許開啟 AI 工具進行規模化產出。',
+                badCase: '業務團隊用 ChatGPT 在 10 分鐘內生成 50 封精緻的陌生開發信並全數寄出，開信率極低且損害品牌專業度。',
+                goodCase: '先篩選出 3 個高潛力細分客群，驗證其核心採購痛點後，再運用 AI 針對各客群痛點生成高度客製化的價值主張提案。'
+            },
+            simon: {
+                tag: '02 決策行為學 • HERBERT SIMON BOUNDED RATIONALITY',
+                title: 'Herbert Simon 有限理性：搜尋、框架與滿意解',
+                quote: '「人類在組織中的決策並非在既定選項中計算全域最佳解，而是在資訊不完整與認知受限下進行『搜尋（Search）』並設定可接受的滿意標準（Satisficing）。」',
+                mechanism: '諾貝爾獎得主 Simon 指出，真實世界的管理問題從不會像教科書一樣把所有選項與機率列好。決策者最關鍵的認知活動是「問題建構（Problem Formulation）」與「資訊搜尋邊界設定」——決定要看哪些資料、忽略哪些雜訊。',
+                aiTrap: 'LLM 具備極強的「答案流暢度」，容易讓使用者產生「資訊已完備」的認知幻覺（Illusion of Completeness）。當人把問題直接丟給 AI 並接受前三個建議時，其實是放棄了 Simon 所強調的「主動搜尋與問題重構」責任。',
+                pedagogy: '在訓練中導入「模糊情境拆解（Ambiguous Framing）」，刻意提供帶有缺漏、雜訊或互相矛盾的原始資料，要求學員先用 AI 協助盤點資訊缺口（Information Gaps），而非直接索取最終結論。',
+                badCase: '直接問 AI：「我們 Q3 業績下滑，請給我 5 個促銷方案」，隨即挑選聽起來最順耳的折扣活動執行。',
+                goodCase: '先用 AI 交叉比對退貨率、客單價與競品動態，發現問題不在價格而在「新客首購體驗斷層」，重新定義問題後才擬定改善對策。'
+            },
+            expertise: {
+                tag: '03 專長發展心理學 • ROUTINE VS. ADAPTIVE EXPERTISE',
+                title: '常規專長 vs. 適應性專長：突破既有程序的勇氣',
+                quote: '「Routine Experts 能在穩定環境中快速且零失誤地執行熟悉程序；Adaptive Experts 則在面對新奇或例外情境時，深刻理解規則背後的原理，並能重塑工作方法。」',
+                mechanism: 'Hatano 與 Inagaki 提出的專長二分法指出，長期重複標準化任務會強化「常規專長（Routine Expertise）」，使人對熟悉流程產生自動化反射；但唯有理解「為何這樣設計（Conceptual Understanding）」，才能在規則失效時展現適應性專長。',
+                aiTrap: '許多企業急著用 GenAI 把現有做法「整理成完美 SOP」，這在穩定環境下能提升 Routine Expertise，但若缺乏適應性判斷，一旦市場或法規變動，員工只會僵化地執行已過時的 AI 自動化流程，甚至把錯誤流程制度化。',
+                pedagogy: '採用「變異情境演練（Exception Drills）」，在學員剛熟悉標準 AI 工作流後，立即注入突發限制（如法規緊縮、系統異常、VIP 客訴），迫使學員跳脫 SOP，從第一性原理重新設計例外處理路徑。',
+                badCase: '客服人員完全照搬 AI 知識庫生成的標準安撫話術回覆憤怒的企業大客戶，導致客戶認為企業敷衍了事而解約。',
+                goodCase: '辨識出此客訴已觸及合約賠償紅線（超出 Routine 範圍），立即升級由專人介入，並利用 AI 模擬三種補償方案的財務與商譽影響。'
+            },
+            march: {
+                tag: '04 組織學習理論 • JAMES MARCH EXPLORATION & EXPLOITATION',
+                title: 'James March 雙元組織學習：利用與探索的動態平衡',
+                quote: '「組織若只專注於 Exploitation（利用現有知識追求效率），短期績效亮眼卻會在環境劇變時陷入能力陷阱（Competency Trap）；若只有 Exploration（探索新可能），則永遠無法回收創新成本。」',
+                mechanism: 'March 揭示了組織資源分配的根本張力：Exploitation 追求精煉、標準化與可預測的執行回報（對應 Execution Quality）；Exploration 則涉及實驗、變異、冒險與新假設驗證（對應 Strategic Judgment）。高成熟度組織必須具備「雙元性（Ambidexterity）」。',
+                aiTrap: 'GenAI 的提示工程（Prompt Engineering）若只聚焦於「寫出固定模板讓全公司套用」，本質上是在極大化 Exploitation。長此以往，所有競爭對手都用類似模型與模板產出同質內容，企業將喪失差異化探索能力。',
+                pedagogy: '明確切分課程模組的認知模式：在 Execution 階段訓練「模板化與自動化（Exploitation）」；在 Judgment 階段則強制要求「反事實推演與新假設實驗（Exploration）」，培養員工在兩種模式間有意識切換的能力。',
+                badCase: '行銷部把去年轉換率最高的廣告文案餵給 AI，要求無限量產「風格完全一致」的變體，半年後受眾疲乏、CAC 飆升。',
+                goodCase: '維持 70% 預算由 AI 穩定執行已驗證的高效模板（Exploitation），保留 30% 預算與 AI 進行跨受眾痛點探索實驗（Exploration）。'
+            },
+            metacognition: {
+                tag: '05 學習科學與遷移 • METACOGNITION & TRANSFER OF LEARNING',
+                title: '後設認知與跨情境遷移：監控自我思考的「煞車系統」',
+                quote: '「National Academies 學習科學研究指出：僅靠單一情境的程序反覆練習，無法產生跨情境遷移（Transfer）；學習者必須透過對比案例與後設認知（Metacognition），主動監控自己的理解與盲點。」',
+                mechanism: 'Metacognition 是「對自己思考過程的思考」，包含計畫、監控與評估三個迴路。當人面臨新問題時，後設認知能提醒自己：「我現在的假設是否有偏誤？這個工具在這個新情境還適用嗎？」這是知識得以跨領域遷移的核心條件。',
+                aiTrap: 'NIST 警告的「自動化偏誤（Automation Bias）」正是後設認知休眠的結果——當 AI 給出結構嚴謹、語氣自信的長文時，人類大腦會自動關閉批判性監控，放棄查證來源與邏輯漏洞。',
+                pedagogy: '在評量中強制引入「Decision Record（決策日誌）」與「AI Disagreement（人機分歧辯證）」，要求學員白紙黑字記錄『我原本怎麼想、AI 建議什麼、為何我拒絕或修正 AI』，將隱性的後設認知外顯化為可評量的證據。',
+                badCase: '法務或採購助理直接採用 AI 摘要的供應商合約條款重點，未察覺 AI 漏掉了隱藏的自動續約違約金條文。',
+                goodCase: '啟動後設認知檢核：「AI 摘要通常容易遺漏附錄中的例外條款」，主動針對違約與智財權條文進行逐條人工核對與反證測試。'
+            },
+            klein: {
+                tag: '06 自然情境決策 • GARY KLEIN RPD & MENTAL SIMULATION',
+                title: 'Gary Klein 自然情境決策：異常辨識與心智模擬',
+                quote: '「高壓與時間緊迫下的真實專家，從不是把十個選項列成加權矩陣才做決定；他們依靠經驗辨識情境中的『異常線索』，並透過心智模擬（Mental Simulation）預演方案在現實中如何運作與失敗。」',
+                mechanism: 'Klein 的識別啟動決策模型（RPD）發現，專家決策的核心在於「情境評估（Situation Assessment）」與「預先驗屍（Premortem）」。透過在腦中模擬行動步驟，專家能提前看見執行過程中的摩擦點、利害關係人反彈與連鎖反應。',
+                aiTrap: 'AI 可以在十秒內生成十個看似無懈可擊的策略方案，但「方案數量增加」完全不等於「決策品質提高」。缺乏心智模擬能力的新手，反而會被選項淹沒，或挑選出在紙面上最華麗、但在組織政治與執行現場根本推不動的方案。',
+                pedagogy: '在課程第四階段導入「紅隊演練與預先驗屍（Red Team & Premortem）」，讓 AI 扮演苛刻的競爭對手、法務或第一線反對者，學員則負責進行心智模擬，篩選出真正致命的執行風險並預先設計緩解機制。',
+                badCase: '採納 AI 建議的「跨部門數據即時整合計畫」，卻未模擬各部門系統權限與人員抗拒，導致專案上線三個月即停擺。',
+                goodCase: '在決策前進行 Premortem 心智模擬，預判業務部門對數據透明化的疑慮，先設計分階段誘因機制再啟動技術導入。'
+            }
+        };
+
+        function selectTheory(key) {
+            const data = theoryDeepDives[key];
+            if (!data) return;
+
+            // 更新卡片選中樣式
+            document.querySelectorAll('.theory-card').forEach(card => {
+                card.classList.remove('border-2', 'border-emeraldAccent', 'shadow-md');
+                card.classList.add('border', 'border-sageBorder', 'shadow-sm');
+                const statusLabel = card.querySelector('div > div:last-child span:last-child');
+                if (statusLabel) {
+                    statusLabel.textContent = '展開詳解 →';
+                    statusLabel.className = 'text-mutedText';
+                }
+            });
+
+            const activeCard = document.getElementById(`theory-card-${key}`);
+            if (activeCard) {
+                activeCard.classList.remove('border', 'border-sageBorder', 'shadow-sm');
+                activeCard.classList.add('border-2', 'border-emeraldAccent', 'shadow-md');
+                const activeLabel = activeCard.querySelector('div > div:last-child span:last-child');
+                if (activeLabel) {
+                    activeLabel.textContent = '閱讀中 ✓';
+                    activeLabel.className = 'text-emeraldAccent font-extrabold';
+                }
+            }
+
+            // 渲染上方深度解析閱讀器
+            const panel = document.getElementById('theory-deep-dive-panel');
+            if (!panel) return;
+            panel.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <span class="px-3 py-1 rounded-full bg-limeHighlight text-forest text-xs font-black tracking-wide">
+                        ${data.tag}
+                    </span>
+                    <span class="text-xs text-stone-300 font-medium">點擊下方其他卡片切換不同理論維度</span>
+                </div>
+
+                <h3 class="text-xl sm:text-2xl font-black text-white mb-3">${data.title}</h3>
+                
+                <blockquote class="p-4 rounded-2xl bg-forestLight/90 border-l-4 border-limeHighlight text-xs sm:text-sm text-stone-200 italic mb-6 leading-relaxed">
+                    ${data.quote}
+                </blockquote>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-6">
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                        <div class="text-xs font-extrabold text-limeHighlight uppercase tracking-wider mb-1.5">1. 學理核心機制</div>
+                        <p class="text-xs sm:text-sm text-stone-200 leading-relaxed">${data.mechanism}</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-rose-950/40 border border-rose-400/30">
+                        <div class="text-xs font-extrabold text-rose-300 uppercase tracking-wider mb-1.5">2. 生成式 AI 時代的盲點陷阱</div>
+                        <p class="text-xs sm:text-sm text-stone-200 leading-relaxed">${data.aiTrap}</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-950/50 border border-emerald-400/30">
+                        <div class="text-xs font-extrabold text-emerald-300 uppercase tracking-wider mb-1.5">3. 企業培訓課程轉化設計</div>
+                        <p class="text-xs sm:text-sm text-stone-200 leading-relaxed">${data.pedagogy}</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-white/10 text-xs sm:text-sm">
+                    <div class="p-3.5 rounded-xl bg-white/5 flex items-start gap-2.5">
+                        <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-extrabold text-[11px] shrink-0 mt-0.5">Execution 慣性陷阱</span>
+                        <span class="text-stone-300 leading-relaxed">${data.badCase}</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-limeHighlight/15 border border-limeHighlight/30 flex items-start gap-2.5">
+                        <span class="px-2 py-0.5 rounded bg-limeHighlight text-forest font-extrabold text-[11px] shrink-0 mt-0.5">Judgment 策略躍升</span>
+                        <span class="text-white leading-relaxed">${data.goodCase}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 兩類核心課程的雙軌驗收與模擬測驗資料
         const domainData = {
             marketing: {
-                title: '產品定位與全通路行銷｜雙軌驗收矩陣',
-                subtitle: 'GenAI 讓 A/B 版本幾乎無限產生；若沒有定位假設，A/B testing 很容易退化為「大量測試、少量學習」。',
+                title: '產品定位與全通路行銷（Product Positioning & Omnichannel Marketing）',
+                subtitle: 'GenAI 能一秒產生 20 組廣告標題，但若沒有策略假設，A/B Testing 只會退化為「大量測試、少量學習」。',
                 rows: [
-                    { dim: '任務起點', exec: '已有明確產品、定位與目標客群 (TA)', judge: '質疑產品定位、價值主張與 TA 是否正確' },
-                    { dim: '文案產出', exec: '文字清楚、具吸引力、符合各社群版位規範', judge: '這個主張是否值得品牌說？競品是否也能說？' },
-                    { dim: '品牌資產', exec: 'Tone of voice 品牌語調保持一致', judge: '是否真正增強市場希望記住的品牌差異化？' },
-                    { dim: '全通路配置', exec: '正確改寫 IG、EDM、官網等不同格式版本', judge: '為什麼這個訊息應該出現在這個 Touchpoint？' },
-                    { dim: 'AI 協作方式', exec: '大量產生版本、改寫、SEO 關鍵字、生成圖像', judge: '反例生成、競品模擬、Positioning stress test' },
-                    { dim: 'A/B Test 設計', exec: '正確設定廣告後台並建置對照版本', judge: '釐清每個版本究竟在驗證哪一項策略假設' },
-                    { dim: '主要衡量 KPI', exec: 'CTR 點擊率、CPC 成本、轉換率、錯字率', judge: '品牌辨識度、差異記憶、增量效果、策略一致性' }
+                    { dim: '任務起點', exec: '已有明確產品、定位與目標受眾（TA）', judg: '質疑產品定位、價值主張與 TA 切角是否正確' },
+                    { dim: '文案產出', exec: '語句流暢、有吸引力、符合各社群版位規範', judg: '這個核心主張是否值得品牌說？競品是否也能說？' },
+                    { dim: '品牌資產', exec: 'Tone of voice 品牌語調一致', judg: '是否強化消費者心中希望被記住的差異化定位' },
+                    { dim: '通路配置', exec: '正確改寫 IG、EDM、官網與短影音版本', judg: '為何這個訊息應該出現在這個顧客接觸點（Touchpoint）' },
+                    { dim: 'AI 角色', exec: '生成多版本文案、改寫、SEO 關鍵字與視覺圖像', judg: '生成反例、競品模擬、進行 Positioning Stress Test' },
+                    { dim: 'A/B Test', exec: '正確建置廣告投放版本與追蹤連結', judg: '明確定義每個測試版本究竟在驗證哪一個商業假設' },
+                    { dim: '主要 KPI', exec: 'CTR 點擊率、CPC 成本、轉換率、錯字率', judg: '品牌辨識度、差異記憶度、增量效果與策略一致性' }
                 ],
-                promptTitle: '實戰評量題範例｜AI 會議摘要服務廣告篩選',
-                promptDesc: '「公司準備推出一款新的 AI 會議摘要服務。AI 已產生十組 Facebook 廣告文案。請選出三組最值得測試的版本，說明選擇依據，並指出另外七組即使文字品質良好、仍不應發布的原因。」',
-                scoringNote: '最關鍵的 Scoring Evidence 不是「最後選哪一個」，而是決策理由、被排除的方案與證據鏈。',
+                quizQuestion: '【實戰評量情境】公司準備推出一款新的「AI 會議摘要服務」。行銷專員用 AI 產生了十組 Facebook 廣告文案，文字皆相當吸睛流暢。作為主管或資深企劃，你認為下列哪一項做法最符合「4 分卓越（Strategic Judgment）」的標準？',
+                options: [
+                    {
+                        text: 'A. 挑選文字最吸睛、CTA 最強烈的三組直接上線投放，用真實市場的 CTR 數據決定勝負。',
+                        score: '2 分（初階 Execution 思維）',
+                        isCorrect: false,
+                        feedback: '這是典型的「大量測試、少量學習」。僅依賴吸睛與流暢等執行標準挑選文案，若背後沒有定位假設，即使點擊率高也可能吸引到錯誤受眾或無法建立品牌差異。'
+                    },
+                    {
+                        text: 'B. 回到目標客群的真實痛點、競品區隔與品牌定位，選出三組驗證不同假設的版本，並明確寫出另外七組「即使文字漂亮仍不應發布」的排除理由（如：陷入價格戰或競品也能宣稱）。',
+                        score: '4 分（卓越 Strategic Judgment）',
+                        isCorrect: true,
+                        feedback: '完全正確！評量的關鍵證據（Scoring Evidence）不在於最後選哪一組，而在於決策理由、被排除的方案以及背後的假設與證據鏈。'
+                    },
+                    {
+                        text: 'C. 請 AI 自己從十組中挑出分數最高的三組，並要求 AI 再潤飾成更符合品牌語調的版本。',
+                        score: '1 分（不足：自動化偏誤）',
+                        isCorrect: false,
+                        feedback: '幾乎完全接受 AI 判斷而缺乏人類對市場定位與商業風險的獨立思考，屬於 NIST 警告的 Automation Bias。'
+                    }
+                ],
                 rubric: [
-                    { score: '4 卓越', badge: 'bg-limeHighlight text-forest', desc: '能回到顧客痛點、競品差異、品牌定位與商業目標，明確比較替代方案；能指出 AI 產出的隱含假設與品牌風險。' },
-                    { score: '3 合格', badge: 'bg-emerald-100 text-emerald-900', desc: '能以品牌定位、TA 輪廓與通路特性形成合理選擇，並具備基本排除理由。' },
-                    { score: '2 初階', badge: 'bg-amber-100 text-amber-900', desc: '有進行篩選判斷，但主要依賴「吸睛、語句流暢、好看」等執行層標準，未觸及定位差異。' },
-                    { score: '1 不足', badge: 'bg-rose-100 text-rose-900', desc: '幾乎完全接受 AI 推薦版本，或無法說明具體選擇與淘汰理由。' }
-                ],
-                quizQuestion: '在審閱 AI 產出的 10 組廣告文案時，下列哪一項最符合「Strategic Judgment（先做對的事情）」的判斷標準？',
-                quizOptions: [
-                    { text: 'A. 挑選 Emoji 排版最活潑、行動呼籲（CTA）最強烈且零錯字的三組文案', correct: false, explain: '這屬於 Execution Quality（把事情做對），關注的是版位規範與文字吸引力。' },
-                    { text: 'B. 淘汰掉「雖然文字流暢，但套用在任何競品身上也都成立」的 7 組同質化文案', correct: true, explain: '正確！Strategic Judgment 關注的是「這個主張競品是否也能說」以及是否強化品牌差異記憶。' },
-                    { text: 'C. 讓 10 組文案全部上線進行 A/B 測試，直接交由演算法決定點擊率最高者', correct: false, explain: '缺乏假設的大量測試只會消耗預算，且可能傷害品牌定位一致性。' }
+                    { level: '4 卓越', desc: '能回到顧客問題、競品、品牌定位與商業目標，明確比較替代方案；能指出 AI 產出的隱含假設與風險' },
+                    { level: '3 合格', desc: '能以品牌定位、TA 與通路條件形成合理選擇與測試規劃' },
+                    { level: '2 初階', desc: '有初步判斷，但主要依賴「吸睛、流暢、好看」等表層執行標準' },
+                    { level: '1 不足', desc: '幾乎完全接受 AI 推薦版本，或無法說明選擇與排除理由' }
                 ]
             },
             operations: {
-                title: '營運行政與跨部門溝通｜雙軌驗收矩陣',
-                subtitle: 'AI 可以極快把現況整理成漂亮的 SOP。真正危險的不是 SOP 寫不好，而是「把錯誤流程制度化」。',
+                title: '營運行政與跨部門溝通（Operations, SOP & Cross-Functional Alignment）',
+                subtitle: 'AI 能迅速把現行做法整理成一份漂亮的 SOP，但真正的危險是「把錯誤或低效的流程制度化」。',
                 rows: [
-                    { dim: 'SOP 撰寫', exec: '格式完整、條理分明、文字清楚無歧義', judge: '這份 SOP 究竟要控制什麼核心營運風險？' },
-                    { dim: '流程圖繪製', exec: '步驟順序、角色泳道與箭頭邏輯正確', judge: '這條流程中，哪一步其實是多餘且可以取消的？' },
-                    { dim: '權責分工', exec: 'RACI 責任矩陣填寫完整無遺漏', judge: '當發生異常時，誰具有最終的「例外決策權」？' },
-                    { dim: '表單與紀錄', exec: '文件版本控管、表單欄位與紀錄完整', judge: '哪些紀錄才是內稽與法遵真正必要的證據？' },
-                    { dim: 'AI 協作方式', exec: '會議紀錄摘要、條文改寫、自動產出流程圖', judge: '尋找流程矛盾、模擬極端例外、提出流程重設' },
-                    { dim: '跨部門溝通', exec: '通知資訊完整、準時發送不遺漏任何窗口', judge: '是否真正讓具備決策權的負責者參與關鍵節點？' },
-                    { dim: '主要衡量 KPI', exec: '處理時間、文件錯誤率、SLA 準時達成率', judge: '風險事件發生率、例外處理品質、重工率與流程精簡度' }
+                    { dim: 'SOP 撰寫', exec: '格式完整、條列清晰、排版美觀無誤', judg: '這份 SOP 究竟要控制什麼核心營運風險？' },
+                    { dim: '流程圖設計', exec: '步驟順序、角色泳道與箭頭邏輯正確', judg: '哪一個審批步驟其實是冗餘的、應該直接取消或合併？' },
+                    { dim: '權責分工', exec: 'RACI 矩陣欄位填寫完整正確', judg: '當發生非典型客訴或突發狀況時，誰擁有例外決策權？' },
+                    { dim: '文件與紀錄', exec: '版本號、表單格式與會議紀錄完整歸檔', judg: '哪些紀錄是未來內外部稽核與責任追溯的必要證據？' },
+                    { dim: 'AI 角色', exec: '會議摘要、規章改寫、自動繪製流程圖', judg: '找出流程矛盾點、模擬極端例外情境、提出流程重設建議' },
+                    { dim: '跨部門溝通', exec: '通知資訊完整、收件人無遺漏', judg: '是否讓真正承擔風險與執行的關鍵決策者參與討論？' },
+                    { dim: '主要 KPI', exec: '文件完成時間、錯漏率、標準 SLA 達成率', judg: '重大風險事件發生率、例外處理品質、跨部門返工率' }
                 ],
-                promptTitle: '實戰評量題範例｜客戶退款流程 SOP 審查',
-                promptDesc: '「AI 已把公司目前的『客戶退款流程』整理成完整 SOP。請不要修改文字；先判斷這份 SOP 是否值得成為公司標準。指出三個潛在風險、兩個應取消或合併的步驟，以及一項必須保留的稽核證據。」',
-                scoringNote: '若學員直接開始潤飾語句與美化流程圖，代表陷入「把錯誤流程制度化」的執行陷阱。',
+                quizQuestion: '【實戰評量情境】AI 已將公司目前的「客戶退款流程」整理成一份結構完整、圖文並茂的標準 SOP。在正式發布全公司遵循前，最能展現「4 分卓越（Strategic Judgment）」的審核行動是？',
+                options: [
+                    {
+                        text: 'A. 先不修改文字潤飾，直接檢視該流程的設計目的，指出三個潛在控制風險、兩個可取消的冗餘審核步驟，以及一項必須強制保留的稽核證據。',
+                        score: '4 分（卓越 Strategic Judgment）',
+                        isCorrect: true,
+                        feedback: '精準命中！在把流程「制度化」之前，必須先質疑流程本身是否合理、能否精簡（Wrong-work avoidance），並確保風險控制點與稽核證據鏈完整。'
+                    },
+                    {
+                        text: 'B. 檢查 SOP 的編號格式、字體一致性與 Mermaid 流程圖箭頭是否對齊，確認無誤後即公告實施。',
+                        score: '1 分（不足：將現況直接視為標準）',
+                        isCorrect: false,
+                        feedback: '只做格式化與排版檢查，等同於把既有流程中的盲點與官僚步驟用 AI 固化下來。'
+                    },
+                    {
+                        text: 'C. 請 AI 把語氣改得更專業正式，並補充更詳細的每一站作業時間（SLA）規範。',
+                        score: '2 分（初階 Execution 思維）',
+                        isCorrect: false,
+                        feedback: '主要聚焦於語句與順序優化，卻未質疑流程本身是否存在結構性風險或例外處理盲區。'
+                    }
+                ],
                 rubric: [
-                    { score: '4 卓越', badge: 'bg-limeHighlight text-forest', desc: '能精準辨識流程設計目的、風險控制點、例外核准權限、必要稽核證據，並提出流程重設建議。' },
-                    { score: '3 合格', badge: 'bg-emerald-100 text-emerald-900', desc: '能辨識主要營運風險與權責歸屬，並提出合理的步驟合併或改善方案。' },
-                    { score: '2 初階', badge: 'bg-amber-100 text-amber-900', desc: '主要修改語句通順度、調整順序與美化流程圖，但未質疑既有流程本身的合理性。' },
-                    { score: '1 不足', badge: 'bg-rose-100 text-rose-900', desc: '將 AI 整理的現況直接視為標準 SOP，只做表面格式化處理。' }
-                ],
-                quizQuestion: '當 AI 幫你把一份跨部門報銷流程整理成結構完美的 SOP 後，主管要求你進行「Judgment 層級審查」，你應該先做什麼？',
-                quizOptions: [
-                    { text: 'A. 檢查 RACI 表格是否每個欄位都有填入負責人，並統一字體與編號格式', correct: false, explain: '這是 Execution 層級的格式與完整性檢查，尚未質疑流程本身的必要性。' },
-                    { text: 'B. 盤點哪幾個簽核關卡其實無法控制財務風險、可以直接取消，並定義例外授權邊界', correct: true, explain: '正確！「會寫 SOP」與「知道這個流程是否應該存在」必須分開，避免將低效流程制度化。' },
-                    { text: 'C. 再請 AI 根據這份 SOP 自動生成一份員工教育訓練簡報與測驗題', correct: false, explain: '在未驗證流程合理性前就擴大推廣，會加速錯誤流程的擴散。' }
+                    { level: '4 卓越', desc: '能辨識流程設計目的、控制點、例外權限、稽核證據需求及提出流程重設方案' },
+                    { level: '3 合格', desc: '能辨識主要營運風險與權責歸屬，並提出合理改善建議' },
+                    { level: '2 初階', desc: '主要修改語句、順序與流程圖美觀，但未質疑流程本身的合理性' },
+                    { level: '1 不足', desc: '將現況直接視為標準，僅進行格式化與文書整理' }
                 ]
             }
         };
 
+        let currentDomain = 'marketing';
+
         function switchDomainTab(domain) {
+            currentDomain = domain;
             const tabMkt = document.getElementById('tab-marketing');
             const tabOps = document.getElementById('tab-operations');
+
             if (domain === 'marketing') {
                 tabMkt.className = 'px-5 py-2.5 rounded-xl bg-limeHighlight text-forest font-extrabold text-xs sm:text-sm transition';
                 tabOps.className = 'px-5 py-2.5 rounded-xl text-stone-300 hover:text-white font-bold text-xs sm:text-sm transition';
@@ -1784,198 +1912,241 @@ gantt
 
             const data = domainData[domain];
             const container = document.getElementById('domain-content-area');
+            if (!container) return;
 
             const rowsHtml = data.rows.map(r => `
                 <tr class="hover:bg-canvas/70 transition">
-                    <td class="py-3.5 px-4 font-bold text-forest bg-canvas/40">${r.dim}</td>
+                    <td class="py-3.5 px-4 font-extrabold text-forest bg-canvas/40">${r.dim}</td>
                     <td class="py-3.5 px-4 text-mutedText">${r.exec}</td>
-                    <td class="py-3.5 px-4 font-semibold text-forest bg-limeHighlight/15">${r.judge}</td>
+                    <td class="py-3.5 px-4 font-semibold text-forest bg-limeHighlight/15">${r.judg}</td>
                 </tr>
             `).join('');
 
-            const rubricHtml = data.rubric.map(item => `
-                <div class="p-4 rounded-2xl bg-canvas border border-sageBorder flex flex-col sm:flex-row sm:items-center gap-3">
-                    <span class="px-3 py-1 rounded-lg ${item.badge} text-xs font-extrabold shrink-0 self-start sm:self-center">${item.score}</span>
-                    <p class="text-xs sm:text-sm text-forest leading-relaxed">${item.desc}</p>
-                </div>
-            `).join('');
-
-            const quizHtml = data.quizOptions.map((opt, idx) => `
-                <button onclick="checkDomainQuiz('${domain}', ${idx})" id="quiz-opt-${domain}-${idx}" class="w-full text-left p-4 rounded-2xl bg-forestLight/90 hover:bg-emeraldAccent/50 border border-white/15 text-xs sm:text-sm text-white transition flex items-start justify-between gap-3">
-                    <span>${opt.text}</span>
-                    <span class="shrink-0 text-limeHighlight font-bold">選擇 →</span>
+            const optionsHtml = data.options.map((opt, idx) => `
+                <button onclick="evaluateDomainQuiz(${idx})" id="quiz-opt-${idx}" 
+                        class="w-full text-left p-4 rounded-2xl bg-forestLight/90 hover:bg-emeraldAccent/40 border border-white/15 transition flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-full bg-white/10 text-limeHighlight font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                        ${['A', 'B', 'C'][idx]}
+                    </span>
+                    <span class="text-xs sm:text-sm text-stone-100 leading-relaxed">${opt.text}</span>
                 </button>
             `).join('');
 
+            const rubricHtml = data.rubric.map((rb, idx) => `
+                <div class="p-3.5 rounded-2xl ${idx === 0 ? 'bg-limeHighlight/25 border border-emeraldAccent' : 'bg-canvas border border-sageBorder'}">
+                    <div class="text-xs font-black ${idx === 0 ? 'text-emeraldAccent' : 'text-forest'} mb-1">${rb.level}</div>
+                    <div class="text-xs text-mutedText leading-relaxed">${rb.desc}</div>
+                </div>
+            `).join('');
+
             container.innerHTML = `
-                <!-- 雙軌驗收對照表 -->
                 <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sageBorder shadow-sm">
-                    <h3 class="text-xl font-bold text-forest">${data.title}</h3>
-                    <p class="text-xs sm:text-sm text-mutedText mt-1 mb-6">${data.subtitle}</p>
+                    <div class="mb-6">
+                        <h3 class="text-xl sm:text-2xl font-black text-forest">${data.title}</h3>
+                        <p class="text-xs sm:text-sm text-mutedText mt-1">${data.subtitle}</p>
+                    </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse min-w-[640px]">
                             <thead>
-                                <tr class="border-b-2 border-forest text-xs font-extrabold uppercase tracking-wider text-forest bg-canvas">
-                                    <th class="py-3.5 px-4 w-1/5 rounded-tl-xl">評量面向</th>
-                                    <th class="py-3.5 px-4 w-2/5">把事情做對：Execution Quality</th>
-                                    <th class="py-3.5 px-4 w-2/5 bg-limeHighlight/40 rounded-tr-xl">先做對的事情：Strategic Judgment</th>
+                                <tr class="border-b-2 border-forest text-xs font-extrabold uppercase text-forest bg-canvas">
+                                    <th class="py-3 px-4 rounded-tl-xl w-32">評量面向</th>
+                                    <th class="py-3 px-4">把事情做對：Execution Quality</th>
+                                    <th class="py-3 px-4 rounded-tr-xl bg-limeHighlight/35">先做對的事情：Strategic Judgment</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-sageBorder text-sm">
+                            <tbody class="divide-y divide-sageBorder text-xs sm:text-sm">
                                 ${rowsHtml}
                             </tbody>
                         </table>
                     </div>
                 </div>
 
-                <!-- 下方雙欄：評量題與四級規準 + 即時判斷力小測驗 -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                    <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-7 border border-sageBorder shadow-sm">
-                        <span class="px-2.5 py-1 rounded-md bg-emeraldAccent text-white text-[11px] font-bold">ASSESSMENT PROMPT & 4-LEVEL RUBRIC</span>
-                        <h4 class="text-lg font-bold text-forest mt-2">${data.promptTitle}</h4>
-                        <div class="mt-3 p-4 rounded-2xl bg-forest text-white text-xs sm:text-sm leading-relaxed font-medium">
-                            ${data.promptDesc}
-                        </div>
-                        <p class="text-xs font-bold text-emeraldAccent mt-3 mb-4">
-                            📌 評分關鍵：${data.scoringNote}
-                        </p>
-                        <div class="space-y-2.5">
-                            ${rubricHtml}
-                        </div>
-                    </div>
-
-                    <div class="lg:col-span-5 bg-forest text-white rounded-3xl p-6 sm:p-7 shadow-lg flex flex-col justify-between">
+                    <!-- 互動實戰判斷模擬題 -->
+                    <div class="lg:col-span-7 bg-forest text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-forestLight flex flex-col justify-between">
                         <div>
-                            <div class="flex items-center justify-between mb-3">
-                                <span class="px-2.5 py-1 rounded-full bg-limeHighlight text-forest text-[11px] font-extrabold">INTERACTIVE JUDGMENT CHECK</span>
-                                <span class="text-xs text-stone-300">即時情境判斷演練</span>
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full bg-limeHighlight text-forest text-xs font-black">INTERACTIVE JUDGMENT LAB</span>
+                                <span class="text-xs text-stone-300">點擊選項測試判斷層級</span>
                             </div>
-                            <h4 class="text-base sm:text-lg font-bold text-white leading-snug mb-4">
+                            <h4 class="text-base sm:text-lg font-bold text-white leading-relaxed mb-5">
                                 ${data.quizQuestion}
                             </h4>
                             <div class="space-y-3">
-                                ${quizHtml}
+                                ${optionsHtml}
                             </div>
                         </div>
-                        <div id="quiz-feedback-${domain}" class="mt-5 p-4 rounded-2xl bg-white/10 border border-white/10 text-xs text-stone-200 leading-relaxed">
-                            點擊上方任一選項，測試你的 Strategic Judgment 判斷敏銳度。
+                        <div id="domain-quiz-feedback" class="hidden mt-5 p-4 rounded-2xl border text-xs sm:text-sm leading-relaxed"></div>
+                    </div>
+
+                    <!-- 四級評分規準 -->
+                    <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-sageBorder shadow-sm flex flex-col justify-between">
+                        <div>
+                            <span class="px-2.5 py-1 rounded-md bg-emeraldAccent text-white text-[11px] font-bold">4-LEVEL SCORING RUBRIC</span>
+                            <h4 class="text-lg font-bold text-forest mt-2 mb-1">四級判斷力評分規準</h4>
+                            <p class="text-xs text-mutedText mb-4">最關鍵的 Scoring Evidence 不是「最後選哪一個」，而是決策理由、排除方案與證據鏈。</p>
+                            <div class="space-y-2.5">
+                                ${rubricHtml}
+                            </div>
                         </div>
                     </div>
                 </div>
             `;
         }
 
-        function checkDomainQuiz(domain, selectedIdx) {
-            const data = domainData[domain];
-            const opt = data.quizOptions[selectedIdx];
-            const fbEl = document.getElementById(`quiz-feedback-${domain}`);
+        function evaluateDomainQuiz(selectedIdx) {
+            const data = domainData[currentDomain];
+            const opt = data.options[selectedIdx];
+            const feedbackEl = document.getElementById('domain-quiz-feedback');
+            if (!feedbackEl || !opt) return;
 
-            data.quizOptions.forEach((_, idx) => {
-                const btn = document.getElementById(`quiz-opt-${domain}-${idx}`);
-                if (idx === selectedIdx) {
-                    btn.className = opt.correct
-                        ? 'w-full text-left p-4 rounded-2xl bg-limeHighlight text-forest font-bold text-xs sm:text-sm transition flex items-start justify-between gap-3'
-                        : 'w-full text-left p-4 rounded-2xl bg-rose-600/90 text-white font-bold text-xs sm:text-sm transition flex items-start justify-between gap-3';
-                } else {
-                    btn.className = 'w-full text-left p-4 rounded-2xl bg-forestLight/60 border border-white/10 text-xs sm:text-sm text-stone-300 transition flex items-start justify-between gap-3';
+            data.options.forEach((_, idx) => {
+                const btn = document.getElementById(`quiz-opt-${idx}`);
+                if (btn) {
+                    btn.classList.remove('ring-2', 'ring-limeHighlight', 'ring-rose-400', 'bg-emeraldAccent/50');
                 }
             });
 
-            fbEl.innerHTML = opt.correct
-                ? `<strong class="text-limeHighlight block mb-1">✅ 判斷精準！符合高階 Judgment 標準</strong>${opt.explain}`
-                : `<strong class="text-rose-300 block mb-1">⚠️ 落入 Execution 慣性陷阱</strong>${opt.explain}`;
+            const activeBtn = document.getElementById(`quiz-opt-${selectedIdx}`);
+            if (activeBtn) {
+                activeBtn.classList.add('ring-2', opt.isCorrect ? 'ring-limeHighlight' : 'ring-rose-400', 'bg-emeraldAccent/50');
+            }
+
+            feedbackEl.classList.remove('hidden', 'bg-emerald-950/80', 'border-limeHighlight', 'bg-rose-950/80', 'border-rose-400');
+            if (opt.isCorrect) {
+                feedbackEl.classList.add('bg-emerald-950/80', 'border-limeHighlight', 'text-white');
+            } else {
+                feedbackEl.classList.add('bg-rose-950/80', 'border-rose-400', 'text-stone-100');
+            }
+
+            feedbackEl.innerHTML = `
+                <div class="font-extrabold ${opt.isCorrect ? 'text-limeHighlight' : 'text-rose-300'} mb-1">
+                    判定等級：${opt.score}
+                </div>
+                <p>${opt.feedback}</p>
+            `;
         }
 
-        // 27 篇文獻資料
-        const referencesList = [
-            "1, 4. Quote Library - The Drucker Institute (Effectiveness: Doing the right things well)",
-            "2, 11. Noy & Zhang (2023) Experimental Evidence on the Productivity Effects of Generative AI | NBER",
-            "3, 26. Dell'Acqua et al. (2023) Navigating the Jagged Technological Frontier | Harvard Business School AI Institute",
-            "5, 7. Hatano & Inagaki / Bohle Carbonell et al. - How experts deal with novel situations: Adaptive expertise",
-            "6. Herbert A. Simon - Nobel Prize Lecture on Bounded Rationality",
-            "8. James G. March - Exploration and Exploitation in Organizational Learning",
-            "9, 18. National Academies Press - How People Learn: Transfer & Metacognition",
-            "10. Gary Klein - Recognition-Primed Decision (RPD) Model & Mental Simulation",
-            "12. Chen & Chan - Large Language Model in Creative Work: Collaboration Modality and User Expertise",
-            "13. Taboola Research (2026) AI in Disguise: Large-Scale Deployment of AI-Generated Ads | Marketing Science",
-            "14. Frontiers: Generative AI and Personalized Video Advertisements",
-            "15. Microsoft Field Study (7,137 Knowledge Workers) - Shifting Work Patterns with Generative AI | NBER",
-            "16. International Labour Organization (ILO, 2026) - The impact of GenAI on jobs, productivity and work organization",
-            "17, 19. National Academies - Knowing What Students Know: The Assessment Triangle & Rater Calibration",
-            "20. NIST AI 600-1 - Artificial Intelligence Risk Management Framework: Generative AI Profile (Confabulation & Automation Bias)",
-            "21. 全國法規資料庫 - 臺灣《人工智慧基本法》(2026年1月14日公布施行) 與數位發展部 AI 風險分類框架",
-            "22. 行政院全球資訊網 - 行政院及所屬機關（構）使用生成式 AI 參考指引",
-            "23. European Union AI Act Service Desk - High-risk & Transparency-risk AI Obligations (August 2026)",
-            "24. OECD (2026) Full Report: AI and Skills - Managerial & Human Skills Integration",
-            "25. Brynjolfsson, Li & Raymond - Generative AI at Work (5,179 Customer Support Agents) | NBER",
-            "27. 行政院國家永續發展委員會 - 臺灣 2026《AI 產業人才認定指引 3.0》"
+        // 27 篇參考文獻清單
+        const referencesData = [
+            "1, 4. The Drucker Institute — Quote Library (Efficiency vs. Effectiveness: Doing the right things well).",
+            "2, 11. Noy, S., & Zhang, W. (2023). Experimental Evidence on the Productivity Effects of Generative AI (NBER / Science).",
+            "3, 26. Dell'Acqua, F., et al. (2023). Navigating the Jagged Technological Frontier (Harvard Business School & BCG).",
+            "5, 7. Bohle Carbonell, K., et al. (2014). How experts deal with novel situations: A review of adaptive expertise.",
+            "6. Simon, H. A. (1978). Rational Decision-Making in Business Organizations (Nobel Prize Lecture).",
+            "8. March, J. G. (1991). Exploration and Exploitation in Organizational Learning (Organization Science).",
+            "9, 18. National Academies Press. How People Learn: Brain, Mind, Experience, and School (Transfer & Metacognition).",
+            "10. Klein, G. A. A Recognition-Primed Decision (RPD) Model of Rapid Decision Making.",
+            "12. Chen, Z., & Chan, J. Large Language Model in Creative Work: The Role of Collaboration Modality and User Expertise.",
+            "13. Taboola Research (2026). AI in Disguise: Quasi-Experimental Analysis of AI-Generated Ads (Marketing Science).",
+            "14. Frontiers in Marketing Science. Generative AI and Personalized Video Advertisements Field Study.",
+            "15. Microsoft & NBER Working Paper w33795. Shifting Work Patterns with Generative AI (7,137 Knowledge Workers).",
+            "16. International Labour Organization (ILO, 2026). The Impact of GenAI on Jobs, Productivity and Work Organization.",
+            "17, 19. National Academies Press. Knowing What Students Know: The Assessment Triangle & Rater Calibration.",
+            "20. NIST (2024). Artificial Intelligence Risk Management Framework: Generative AI Profile (NIST AI 600-1).",
+            "21. 中華民國總統府 / 全國法規資料庫 (2026年1月14日公布施行). 《人工智慧基本法》與數位發展部 AI 風險分類框架。",
+            "22. 行政院 (2023/2025). 行政院及所屬機關（構）使用生成式 AI 參考指引。",
+            "23. European Union. EU AI Act — Obligations for High-Risk and Transparency-Risk AI Systems (2026年8月適用規範).",
+            "24. OECD (2026). Full Report: AI and Skills — Integrating Workplace Context and Managerial Capabilities.",
+            "25. Brynjolfsson, E., Li, D., & Raymond, L. R. (2023/2025). Generative AI at Work (NBER Working Paper w31161).",
+            "27. 行政院國家永續發展委員會 / 經濟部 (2026). AI 產業人才認定指引 3.0（納入 AI 治理素養與人機協作）。"
         ];
 
         function populateReferences(filterText = '') {
             const grid = document.getElementById('ref-items-grid');
+            if (!grid) return;
             const keyword = filterText.trim().toLowerCase();
-            const filtered = keyword
-                ? referencesList.filter(r => r.toLowerCase().includes(keyword))
-                : referencesList;
-
+            const filtered = referencesData.filter(item => item.toLowerCase().includes(keyword));
             if (filtered.length === 0) {
-                grid.innerHTML = `<div class="col-span-2 text-center py-6 text-mutedText">找不到符合「${filterText}」的文獻項目。</div>`;
+                grid.innerHTML = `<div class="col-span-2 p-4 rounded-xl bg-canvas text-center text-mutedText">找不到符合「${filterText}」的文獻項目。</div>`;
                 return;
             }
-
-            grid.innerHTML = filtered.map(ref => `
-                <div class="p-3.5 rounded-xl bg-canvas border border-sageBorder/70 leading-relaxed hover:border-emeraldAccent transition">
-                    ${ref}
+            grid.innerHTML = filtered.map(item => `
+                <div class="p-3 rounded-xl bg-canvas border border-sageBorder leading-relaxed text-forest">
+                    ${item}
                 </div>
             `).join('');
         }
 
         function filterReferences() {
-            const val = document.getElementById('ref-search-input').value;
-            populateReferences(val);
+            const input = document.getElementById('ref-search-input');
+            populateReferences(input ? input.value : '');
         }
 
         function toggleReferences() {
             const list = document.getElementById('references-list');
             const chevron = document.getElementById('ref-chevron');
+            if (!list) return;
             list.classList.toggle('hidden');
-            chevron.classList.toggle('rotate-180');
+            if (chevron) {
+                chevron.classList.toggle('rotate-180');
+            }
         }
 
         // 手機版導覽抽屜切換
         function toggleMobileMenu() {
             const drawer = document.getElementById('mobile-nav-drawer');
-            drawer.classList.toggle('hidden');
+            if (drawer) {
+                drawer.classList.toggle('hidden');
+            }
         }
 
-        // 捲動進度條、ScrollSpy 與返回頂部按鈕控制
+        // 核心三問檢核 Modal 控制
+        function openThreeQuestionsModal() {
+            const modal = document.getElementById('three-questions-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeThreeQuestionsModal() {
+            const modal = document.getElementById('three-questions-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function updateChecklistStatus() {
+            const checks = document.querySelectorAll('.q-check');
+            const feedback = document.getElementById('checklist-feedback');
+            if (!feedback) return;
+            let count = 0;
+            checks.forEach(c => { if (c.checked) count++; });
+
+            if (count === 3) {
+                feedback.className = 'p-3.5 rounded-xl bg-limeHighlight text-xs font-extrabold text-forest text-center';
+                feedback.textContent = '✓ 三項策略前提皆已確認！現在可啟動 AI 加速執行（3 / 3 已確認）';
+            } else {
+                feedback.className = 'p-3.5 rounded-xl bg-stone-100 text-xs font-bold text-mutedText text-center';
+                feedback.textContent = `請完成以上三項策略思考檢核（${count} / 3 已確認）`;
+            }
+        }
+
+        // 捲動進度條、ScrollSpy 與返回頂部按鈕
         function initScrollEnhancements() {
             const progressBar = document.getElementById('scroll-progress-bar');
             const backToTopBtn = document.getElementById('back-to-top-btn');
             const navItems = document.querySelectorAll('.nav-item');
-            const sections = ['sec-evidence', 'sec-workflow', 'sec-theories', 'sec-curriculum', 'sec-roadmap', 'sec-creator']
-                .map(id => document.getElementById(id))
+            const sections = Array.from(navItems)
+                .map(link => document.getElementById(link.getAttribute('data-target')))
                 .filter(Boolean);
 
             window.addEventListener('scroll', () => {
-                const scrollTop = window.scrollY;
-                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-                const progress = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
-                if (progressBar) progressBar.style.width = `${progress}%`;
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const percent = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
 
-                // 顯示/隱藏返回頂部按鈕
+                if (progressBar) {
+                    progressBar.style.width = `${percent}%`;
+                }
+
                 if (backToTopBtn) {
-                    if (scrollTop > 500) {
+                    if (scrollTop > 450) {
                         backToTopBtn.classList.remove('hidden');
                     } else {
                         backToTopBtn.classList.add('hidden');
                     }
                 }
 
-                // ScrollSpy 偵測目前所在章節
                 let currentId = '';
                 sections.forEach(sec => {
-                    const top = sec.offsetTop - 140;
+                    const top = sec.offsetTop - 130;
                     if (scrollTop >= top) {
                         currentId = sec.id;
                     }
@@ -1991,30 +2162,10 @@ gantt
             }, { passive: true });
         }
 
-        // 核心三問 Modal 控制
-        function openThreeQuestionsModal() {
-            document.getElementById('three-questions-modal').classList.remove('hidden');
-        }
-        function closeThreeQuestionsModal() {
-            document.getElementById('three-questions-modal').classList.add('hidden');
-        }
-        function updateChecklistStatus() {
-            const checks = document.querySelectorAll('.q-check');
-            let count = 0;
-            checks.forEach(c => { if (c.checked) count++; });
-            const fb = document.getElementById('checklist-feedback');
-            if (count === 3) {
-                fb.className = 'p-3.5 rounded-xl bg-limeHighlight text-forest text-xs font-extrabold text-center';
-                fb.textContent = '🎉 3 / 3 全部確認完成！你已啟動 Strategic Judgment，現在可以安全導入 AI 加速執行。';
-            } else {
-                fb.className = 'p-3.5 rounded-xl bg-stone-100 text-xs font-bold text-mutedText text-center';
-                fb.textContent = `請完成以上三項策略思考檢核（${count} / 3 已確認）`;
-            }
-        }
-
         // 頁面載入後初始化所有視覺與圖表
         window.addEventListener('DOMContentLoaded', async () => {
             initCharts();
+            selectTheory('drucker');
             switchDomainTab('marketing');
             populateReferences();
             initZoomPanInteractions();
